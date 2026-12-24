@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1B2A6B"><meta name="color-scheme" content="light">
+<title>La química y nuestro entorno — Libro digital inteligente</title>
+<meta name="claude:search" content="Libro digital interactivo de Química para secundaria. El estudiante lee la teoría página por página, escucha la explicación de una profe con voz, y resuelve actividades de verdadero o falso, completar, emparejar y opción múltiple con botón de revisión y nota. Diseño para celular, azul y naranja; también llamado libro inteligente de química.">
+<style>
+:root{--navy:#1B2A6B;--blue:#2E75B6;--orange:#D9541E;--green:#2E9E44;--red:#C62828;--bg:#F4F8FC;--line:#DCE6F2;--ink:#1d2433}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:19px;line-height:1.5;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+/* cabecera */
+header.top{flex:none;background:var(--navy);color:#fff;padding:8px 14px 0;padding-top:max(8px,env(safe-area-inset-top))}
+header.top .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:17px;padding-bottom:7px}
+header.top .pg{background:rgba(255,255,255,.16);padding:3px 12px;border-radius:99px;white-space:nowrap}
+.bar{height:6px;background:rgba(255,255,255,.22);margin:0 -14px}
+.bar i{display:block;height:100%;width:0;background:#FFB48C;transition:width .25s}
+/* hoja */
+main#book{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px 30px;scroll-behavior:auto}
+.page{display:none;max-width:780px;margin:0 auto}
+.page.active{display:block;animation:in .18s ease-out}
+@keyframes in{from{opacity:.0;transform:translateX(14px)}to{opacity:1;transform:none}}
+/* navegación */
+nav.bottom{flex:none;display:flex;gap:10px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--line)}
+nav.bottom button{flex:1;min-height:62px;font-size:19px;font-weight:800;border:0;border-radius:16px;color:#fff;letter-spacing:.2px}
+#prev{background:#5F6FA6}#next{background:var(--orange)}
+nav.bottom button:disabled{opacity:.3;cursor:default}
+nav.bottom button:active:not(:disabled){transform:scale(.97)}
+body.typing nav.bottom{display:none}
+/* tipografía */
+h1.bt{font-size:27px;line-height:1.2;color:var(--navy);margin:6px 0 4px;text-align:center}
+p.sub{text-align:center;color:#555;margin:0 0 14px;font-size:17px}
+h2{font-size:23px;line-height:1.25;color:var(--navy);margin:18px 0 8px;border-bottom:3px solid var(--orange);padding-bottom:4px}
+h2.part{color:var(--blue);border-bottom-color:var(--blue)}
+h3{font-size:20px;line-height:1.3;color:var(--blue);margin:18px 0 8px}
+h3.fam{color:var(--orange)}
+h4.ehd{font-size:18px;margin:16px 0 6px;color:var(--navy)}
+p{margin:8px 0}
+.note{color:#4a5568;font-size:17px}
+sub,sup{line-height:0;font-size:.7em}
+.ss{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.62em;line-height:1.05;margin:0 1px;text-align:left}
+.ss sup,.ss sub{position:static;vertical-align:baseline;font-size:1em;line-height:1.05}
+s{text-decoration-thickness:2px;text-decoration-color:var(--orange)}
+/* recuadros */
+.box{border:2px solid var(--line);border-radius:16px;padding:6px 16px;margin:12px 0}
+.box.blue{background:#F4F8FC;border-color:#9DB8DD}
+.box.green{background:#F2FAF3;border-color:#9BD3A4}
+.box.yellow{background:#FFF8E1;border-color:#F0CE63}
+.box.orange{background:#FFF4EC;border-color:#F0B08A}
+.bx-t{font-weight:800;color:#9A6B00;font-size:20px}
+.box.orange .bx-t{color:var(--orange)}
+.box ul{margin:6px 0;padding-left:22px}.box li{margin:7px 0}
+/* tablas -> tarjetas en celular */
+table.rt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+table.rt th{background:#DCE6F2;color:var(--navy)}
+@media (max-width:720px){
+ table.rt thead{display:none}
+ table.rt,table.rt tbody{display:block;background:none}
+ table.rt tr{display:block;background:#fff;border:2px solid var(--line);border-radius:14px;margin:10px 0;padding:8px 14px}
+ table.rt td{display:block;border:0;padding:3px 0}
+ table.rt td::before{content:attr(data-l) ": ";font-weight:800;color:var(--navy)}
+ table.rt td.first::before{content:""}
+ table.rt td.first{font-weight:800;color:var(--navy);font-size:20px}
+}
+/* fórmula general / cruce */
+.gp{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;text-align:center}
+.gp-l{font-weight:800;color:var(--navy);margin:0 0 4px}
+.cx{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0}
+.cx .col{display:flex;flex-direction:column;align-items:center;font-size:27px;line-height:1.15;min-width:70px}
+.cx .col b:first-child{color:var(--orange);font-size:23px}
+i.arr{display:inline-block;width:44px;height:48px;flex:none;background:url(data:image/png;base64,) center/contain no-repeat}
+.fg{margin:6px 0;font-size:20px}.fg .big{font-size:32px;color:var(--navy)}
+/* ejemplos */
+.ex-t{font-weight:800;color:var(--navy);font-size:21px;margin:20px 0 6px}
+.exc{background:#fff;border:2px solid #9DB8DD;border-radius:18px;padding:6px 14px 12px}
+.st{border-bottom:2px dashed var(--line);padding:6px 0 10px}
+.st-t{font-weight:800;color:var(--blue);margin:6px 0}
+.eqn{font-size:21px;font-weight:600;overflow-wrap:anywhere}
+.expl{background:#F2FAF3;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:17px}
+/* ejercicios */
+.inst{background:#FFF8E1;border-radius:12px;padding:10px 12px;font-size:17px}
+.exer{background:#fff;border:2px solid #9DB8DD;border-radius:18px;padding:12px 14px 6px;margin:18px 0}
+.eh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--orange);padding-bottom:6px;margin-bottom:6px}
+.nm{font-size:22px;font-weight:800;color:var(--navy)}
+.fm{font-size:28px;font-weight:800;color:var(--orange)}
+.foot{font-size:16px;color:#555;background:#F4F8FC;border-radius:10px;padding:8px 10px}
+.q{margin:14px 0 18px;padding:10px;border-radius:14px;border:2px solid transparent}
+.q.ok{background:#F2FAF3;border-color:#9BD3A4}
+.q.bad{background:#FFF3F1;border-color:#F0A8A0}
+.ql small{font-weight:600;color:#555}
+.ql{display:block;font-weight:800;color:var(--navy);font-size:17px;margin-bottom:6px;line-height:1.3}
+textarea{width:100%;min-height:68px;font:inherit;font-size:20px;line-height:1.35;padding:12px;border:2px solid #AFC3E0;border-radius:14px;background:#fff;color:#111;resize:none;overflow:hidden;display:block}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(46,117,182,.22)}
+.q.ok textarea{border-color:var(--green)}.q.bad textarea{border-color:var(--red)}
+.prev{font-size:21px;color:var(--navy);margin:4px 2px 0;min-height:0;overflow-wrap:anywhere}
+.prev:empty{display:none}
+.bt2{display:flex;gap:8px;margin-top:8px}
+.bt2 button{min-height:56px;font-size:19px;font-weight:800;border-radius:14px;border:2px solid transparent}
+button.rev{flex:1;background:var(--blue);color:#fff}
+button.clr{background:#fff;color:#555;border-color:#AFC3E0;padding:0 14px}
+button.ins{background:#fff;color:var(--navy);border-color:#AFC3E0;width:60px;font-size:26px}
+.bt2 button:active{transform:scale(.97)}
+.res{margin-top:8px}
+.msg{font-size:23px;font-weight:900;line-height:1.25;padding:6px 2px}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}.msg.warn{color:#9A6B00;font-size:19px;font-weight:700}
+.hint{background:#FFF8E1;border-left:6px solid #F0B429;border-radius:8px;padding:9px 12px;font-size:18px;font-weight:600;color:#6b4a00}
+/* notas */
+.nota{margin:22px 0 8px}
+.notab{width:100%;min-height:62px;font-size:20px;font-weight:900;color:#fff;background:var(--navy);border:0;border-radius:16px}
+.notab.big{min-height:72px;font-size:22px;background:var(--green)}
+.notap{display:none;background:#fff;border:3px solid var(--navy);border-radius:16px;padding:12px 16px;margin-top:10px;font-size:20px}
+.notap.show{display:block}
+.notap .big{font-size:30px;font-weight:900;color:var(--navy);margin:4px 0}
+.notap .c{color:var(--green);font-weight:800}.notap .x{color:var(--red);font-weight:800}.notap .w{color:#9A6B00;font-weight:800}
+.notap ul{padding-left:20px;margin:8px 0;font-size:17px}
+.finalp{text-align:center;padding-top:14px}
+button.reset{margin-top:28px;width:100%;min-height:56px;font-size:17px;font-weight:700;color:#555;background:#fff;border:2px solid #AFC3E0;border-radius:14px}
+
+/* voz de la profe */
+.voz{margin:0 0 12px;padding:0 0 10px;border-bottom:2px solid var(--line)}
+.voz button{font-weight:800;border:0;border-radius:16px;color:#fff;font-size:19px}
+.voz .vplay{width:100%;min-height:64px;background:#7B3FA0;font-size:19px;line-height:1.25;padding:8px 12px}
+.voz .vrow{display:flex;gap:8px;margin-top:8px}
+.voz .vrow button{flex:1;min-height:56px;background:#5F6FA6}
+.voz .vrow button[data-v=stop]{background:#B23A3A}
+.voz button:active{transform:scale(.97)}
+.voz button:disabled{opacity:.4}
+.voz .vsw{margin-top:8px;font-size:16px;font-weight:700;color:#555}
+.voz .vsel{width:100%;min-height:48px;font-size:16px;border:2px solid #AFC3E0;border-radius:12px;background:#fff;color:#222;padding:0 8px;margin-top:4px}
+.voz .vs{font-weight:700;color:#7B3FA0;font-size:17px;min-height:0;margin-top:6px}
+.voz .vs:empty{display:none}
+.voz.speaking .vplay{background:#5B2C7A}
+body.typing .voz{position:static}
+.cover{text-align:center;padding-top:6px}.flask{font-size:84px;line-height:1}
+.sub2{text-align:center;font-weight:800;color:var(--orange);font-size:21px;margin:0 0 8px}
+ul.ls{padding-left:22px}ul.ls li{margin:8px 0}
+.st2 .et{background:#fff;border:2px solid #9DB8DD;border-left:8px solid var(--orange);border-radius:14px;padding:10px 14px;margin:10px 0}
+.exc{margin:14px 0}
+.blk{background:#fff;border:3px solid #9DB8DD;border-radius:20px;padding:12px 14px 12px;margin:20px 0}
+.bh{margin:0 0 6px;color:var(--navy);font-size:21px}
+.colb{background:#F4F8FC;border:2px dashed #9DB8DD;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:17px}
+.colb div{margin:6px 0}.lt{display:inline-block;min-width:26px;text-align:center;background:var(--navy);color:#fff;border-radius:8px;font-weight:800;margin-right:4px}
+.it{margin:12px 0;padding:8px;border-radius:14px;border:2px solid transparent}
+.it.ok{background:#F2FAF3;border-color:#9BD3A4}.it.bad{background:#FFF3F1;border-color:#F0A8A0}
+.vf{display:flex;gap:8px}.vfb{flex:1;min-height:54px;font-size:17px;font-weight:800;border:2px solid #AFC3E0;border-radius:14px;background:#fff;color:var(--navy)}
+.vfb.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+select.sel{width:100%;min-height:54px;font-size:18px;border:2px solid #AFC3E0;border-radius:14px;background:#fff;color:#111;padding:0 10px}
+input.fin{font:inherit;font-size:20px;min-width:150px;width:60%;max-width:100%;border:0;border-bottom:3px solid var(--blue);background:#EAF2FB;border-radius:8px 8px 0 0;padding:4px 8px;margin:0 4px;color:#111}
+input.fin:focus{outline:none;background:#DCEBFA}
+.it.ok input.fin{border-color:var(--green)}.it.bad input.fin{border-color:var(--red)}
+.why .hint{margin-top:8px}
+details.ayuda{background:#FFF8E1;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:17px}details.ayuda summary{font-weight:800;color:#9A6B00}
+button.rev{min-height:56px}
+ol.idx{list-style:none;padding:0;margin:10px 0}ol.idx li{margin:6px 0}ol.idx a{display:block;text-decoration:none;color:var(--navy);padding:9px 12px;border-radius:12px;background:#fff;border:2px solid var(--line)}
+ol.idx .l0{font-weight:900;color:var(--orange);font-size:21px;margin-top:16px}
+ol.idx .l1 a{font-weight:800;border-color:#9DB8DD}ol.idx .l2{margin-left:14px}ol.idx .l3{margin-left:28px}ol.idx .l3 a{font-size:17px;background:#FFF8E1;border-color:#F0CE63}
+header.top .ttl{font-weight:600;font-size:14px;opacity:.9;padding-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc{display:flex;flex-direction:column;gap:8px}.mcb{text-align:left;min-height:54px;font-size:17px;line-height:1.3;font-weight:600;border:2px solid #AFC3E0;border-radius:14px;background:#fff;color:var(--ink);padding:8px 10px}
+.mcb.on{background:#DCEBFA;border-color:var(--blue);color:var(--navy)}.mcb .lt{margin-right:8px}.mcb.on .lt{background:var(--blue)}
+.it.bad .mcb.on{border-color:var(--red);background:#FDE3E0}.it.ok .mcb.on{border-color:var(--green);background:#DDF3E0}
+ol{padding-left:22px}ol.idx{padding-left:0}.box ol{margin:6px 0}
+</style></head><body>
+<header class="top"><div class="row"><span>⚗️ Química</span><span class="pg" id="pg">Página 1</span></div><div class="ttl" id="ttl"></div><div class="bar"><i id="bar"></i></div></header>
+<main id="book"></main>
+<nav class="bottom"><button id="prev" type="button">⬅️ ANTERIOR</button><button id="next" type="button">SIGUIENTE ➡️</button></nav>
+<script>
+/* CONTENIDO DEL LIBRO "LA QUÍMICA Y NUESTRO ENTORNO" (texto corregido y ordenado) */
+var BLOCKS = {
+ g1:{t:'match',emo:'🔗',title:'Emparejamos: fruta o alimento ↔ elemento o compuesto',
+  inst:'Mira la columna B y elige, en cada fila de la columna A, la letra que corresponde.',
+  A:['Los plátanos','Las naranjas y los limones','Las uvas y las bayas','Las carnes','Las manzanas'],
+  B:['Vitamina C, un compuesto antioxidante que fortalece el sistema inmunológico','Potasio (K): ayuda a la función muscular y nerviosa','Hierro (Fe) en pequeña cantidad, que ayuda a producir hemoglobina','Flavonoides, antioxidantes formados por carbono (C), hidrógeno (H) y oxígeno (O)','Hierro (Fe) en gran cantidad: necesario para la hemoglobina que transporta oxígeno'],
+  a:[1,0,3,4,2],
+  h:['Los plátanos son ricos en potasio (K).','La vitamina C está en los cítricos: naranjas y limones.','Los flavonoides contienen C, H y O.','Las carnes son una fuente rica en hierro (Fe).','Las manzanas tienen hierro, pero solo en pequeña cantidad.']},
+ g2:{t:'match',emo:'🔗',title:'Emparejamos: etapa de la química ↔ su característica',
+  inst:'Une cada etapa histórica con lo que la caracteriza.',
+  A:['Etapa primitiva','Etapa antigua','Etapa de la alquimia','Etapa de la iatroquímica','Etapa del flogisto','Etapa de la química moderna'],
+  B:['Se buscaba la piedra filosofal para transmutar metales en oro','Lavoisier: concepto de elemento y conservación de la materia','Se propuso que la materia era tierra, agua, aire y fuego','Intentó explicar la combustión con el «flogisto»','Probablemente empieza con el descubrimiento del fuego','Unió la química y la medicina para tratar enfermedades'],
+  a:[4,2,0,5,3,1],
+  h:['El fuego fue el primer gran dominio químico del ser humano.','Los filósofos griegos hablaban de cuatro elementos.','Alquimia = piedra filosofal y oro.','«Iatro» tiene que ver con la medicina.','El flogisto quería explicar por qué algo arde.','Lavoisier convirtió la química en ciencia.']},
+ g3:{t:'vf',emo:'✔️',title:'Verdadero o falso: la materia',
+  inst:'Lee cada afirmación y toca VERDADERO o FALSO.',
+  items:[
+   ['La materia es todo lo que ocupa un lugar en el espacio y tiene masa.',true,'La definición de materia es justamente esa: ocupa lugar y tiene masa.'],
+   ['La masa y el volumen son propiedades específicas de la materia.',false,'La masa y el volumen son propiedades generales: las tiene toda la materia y no sirven para distinguir una sustancia de otra.'],
+   ['El color y la densidad ayudan a distinguir una sustancia de otra.',true,'Son propiedades específicas físicas: cada sustancia tiene las suyas.'],
+   ['La inflamabilidad es una propiedad química.',true,'Es la capacidad de arder, y al arder la sustancia se transforma: es química.'],
+   ['La química estudia únicamente a los seres vivos.',false,'La química estudia toda la materia, viva o no, su composición, propiedades y transformaciones.']]},
+ g4:{t:'fill',emo:'⚗️',title:'Completamos: ¿cambio físico o cambio químico?',
+  inst:'Cada proceso es un cambio (fenómeno). Escribe una palabra: físico o químico.',
+  items:[
+   ['Combustión de gasolina en un motor: es un cambio ___.',['quimico','quimica','cambio quimico'],'Se forman sustancias nuevas (gases como el CO₂): es químico.'],
+   ['Disolución de sal en agua: es un cambio ___.',['fisico','fisica','cambio fisico'],'La sal sigue siendo sal; solo se dispersa en el agua: es físico.'],
+   ['Oxidación de una manzana: es un cambio ___.',['quimico','quimica','cambio quimico'],'Al reaccionar con el oxígeno cambia de color y sabor: es químico.'],
+   ['Formación de hielo a partir de agua: es un cambio ___.',['fisico','fisica','cambio fisico'],'Solo cambia de estado; sigue siendo H₂O: es físico.'],
+   ['Fermentación de la leche para producir yogurt: es un cambio ___.',['quimico','quimica','cambio quimico'],'Los microorganismos transforman la leche en otra sustancia: es químico.'],
+   ['Evaporación del alcohol: es un cambio ___.',['fisico','fisica','cambio fisico'],'Pasa de líquido a gas sin cambiar de sustancia: es físico.']]},
+ g4o:{t:'open',emo:'✍️',title:'Justificamos nuestras respuestas',
+  inst:'Escribe con tus palabras por qué elegiste cada respuesta. La profe no lo califica con botón: es para que pienses.',
+  items:['Combustión de gasolina en un motor','Disolución de sal en agua','Oxidación de una manzana','Formación de hielo a partir de agua','Fermentación de la leche para producir yogurt','Evaporación del alcohol']},
+ g5:{t:'fill',emo:'📝',title:'Completamos con una o dos palabras',
+  inst:'Escribe la palabra que falta. No importan las mayúsculas ni las tildes.',
+  items:[
+   ['Las sustancias puras se clasifican en elementos y ___.',['compuestos','los compuestos'],'Piensa: elementos y …'],
+   ['Una mezcla de fase única, con componentes distribuidos uniformemente, es ___.',['homogenea','homogeneas','mezcla homogenea'],'Se llama también solución o disolución: es homogénea.'],
+   ['En una mezcla ___ se distinguen las fases a simple vista.',['heterogenea','heterogeneas','mezcla heterogenea'],'Si se ven las fases, la mezcla es heterogénea.'],
+   ['En una mezcla, cada componente conserva sus ___.',['propiedades','sus propiedades'],'No se transforman: conservan sus propiedades.'],
+   ['La sustancia pura tiene una composición ___ o constante.',['fija','constante','fija o constante'],'La composición no cambia: es fija.']]},
+ g6:{t:'mc',emo:'🥣',title:'Opción múltiple: mezclas de nuestra vida diaria',
+  inst:'Toca la única opción correcta en cada situación.',
+  items:[
+   ['La quinua mezclada con granos de maíz es…',2,'Se ven los granos de cada uno: es heterogénea y se separa por métodos físicos (tamizado o selección a mano).',['una mezcla homogénea, porque ambos son alimentos','una sustancia pura, porque son granos','una mezcla heterogénea, porque se distinguen sus componentes','un compuesto, porque se unen químicamente']],
+   ['El jugo de naranja (colado) mezclado con agua es…',0,'Queda una sola fase uniforme: es una mezcla homogénea (una solución).',['una mezcla homogénea, porque tiene una sola fase','una mezcla heterogénea, porque tiene dos fases','un elemento, porque es líquido','un compuesto, porque cambia de sabor']],
+   ['El aceite de soya mezclado con agua es…',1,'No se mezclan: se ven dos fases separadas. Es una mezcla heterogénea.',['una mezcla homogénea, porque ambos son líquidos','una mezcla heterogénea, porque se observan dos fases','una sustancia pura, porque los dos son líquidos','una solución, porque se disuelven']]]},
+ g6o:{t:'open',emo:'✍️',title:'Explicamos nuestras respuestas',
+  inst:'Escribe una breve explicación que justifique cada respuesta.',
+  items:['¿Cómo se pueden separar la quinua y el maíz por métodos físicos?','¿Por qué el jugo colado de naranja con agua es del tipo que elegiste?','¿Por qué el aceite de soya y el agua forman el tipo de mezcla que elegiste?']},
+ g7:{t:'match',list:false,emo:'🧊',title:'Emparejamos: material ↔ estado de la materia',
+  inst:'Elige el estado en que se encuentra normalmente cada material.',
+  A:['Piedra','Aceite','Aire','Madera','Alcohol'],
+  B:['Sólido','Líquido','Gaseoso'],a:[0,1,2,0,1],
+  h:['Tiene forma y volumen propios: sólido.','Toma la forma del recipiente pero tiene volumen definido: líquido.','No tiene forma ni volumen definido: gaseoso.','Forma y volumen permanentes: sólido.','Fluye y toma la forma del recipiente: líquido.']},
+ g8:{t:'vf',emo:'✔️',title:'Verdadero o falso: estados de la materia',
+  inst:'Toca VERDADERO o FALSO.',
+  items:[
+   ['Un sólido toma la forma del recipiente que lo contiene.',false,'Los sólidos tienen forma y volumen permanentes y no se adaptan al recipiente.'],
+   ['Un líquido tiene volumen definido, pero no una forma fija.',true,'Por eso toma la forma del recipiente.'],
+   ['Un gas se expande para llenar todo el espacio disponible.',true,'No tiene forma ni volumen definido.'],
+   ['El aire es una mezcla de gases como el nitrógeno y el oxígeno.',true,'Así es: el aire es una mezcla de gases.'],
+   ['El chocolate se derrite cuando el calor supera su punto de fusión.',true,'Pasa de sólido a líquido al superar su punto de fusión.']]},
+ g8o:{t:'open',emo:'✍️',title:'Respondemos y escribimos',
+  inst:'Escribe tus respuestas. Son para pensar: no llevan botón de corrección.',
+  help:'Ayuda de la profe: las plantas toman dióxido de carbono (CO₂) del aire y, con la luz del sol y el agua, fabrican su alimento. Ese proceso se llama fotosíntesis. Piensa qué «materia prima» necesita la planta.',
+  items:['¿Por qué el dióxido de carbono, que es un gas, es esencial para el desarrollo de las plantas?','Escribe 5 ejemplos de sólidos de tu vida diaria','Escribe 5 ejemplos de líquidos de tu vida diaria','Escribe 5 ejemplos de gases de tu vida diaria']},
+ g9:{t:'fill',emo:'📝',title:'Completamos: notación química',
+  inst:'Escribe la palabra que falta.',
+  items:[
+   ['Los elementos químicos se representan mediante ___.',['simbolos','simbolo','simbolos quimicos','simbolo quimico'],'Son abreviaturas de una o dos letras.'],
+   ['La primera letra de un símbolo químico siempre se escribe con ___.',['mayuscula','letra mayuscula'],'Recuerda Al, Sn, Po: la primera va grande.'],
+   ['Los compuestos químicos se representan mediante ___ químicas.',['formulas','formula'],'Ejemplo: H₂SO₄ es una de ellas.'],
+   ['El ___ es un número pequeño que se escribe abajo a la derecha del símbolo.',['subindice','subindices'],'Indica cuántos átomos hay de ese elemento.'],
+   ['El ___ es el número grande que se escribe delante de la fórmula.',['coeficiente','coeficientes'],'Indica cuántas veces se repite la molécula completa.']]},
+ g10:{t:'match',list:false,emo:'🔤',title:'Emparejamos: elemento ↔ símbolo',
+  inst:'Elige el símbolo correcto de cada elemento.',
+  A:['Flúor (primera letra)','Aluminio (dos primeras letras)','Estaño (Stannum)','Potasio (Kalium)','Polonio (dos primeras letras)','Oxígeno (primera letra)'],
+  B:['F','Al','Sn','K','Po','O'],a:[0,1,2,3,4,5],
+  h:['Flúor toma solo su primera letra: F.','Aluminio toma dos letras: Al (mayúscula y minúscula).','Estaño viene de Stannum: Sn.','Potasio viene de Kalium: K.','Polonio toma dos letras: Po.','Oxígeno toma su primera letra: O.']},
+ g11:{t:'match',emo:'🧩',title:'Emparejamos: parte de la fórmula ↔ función',
+  inst:'Une cada parte de una fórmula química con su función.',
+  A:['Símbolos','Subíndices','Paréntesis','Coeficiente'],
+  B:['Número grande delante de la fórmula: indica cuántas veces se repite la molécula completa','Indican cuántas veces se repite un grupo de átomos','Son los elementos que componen la sustancia','Números pequeños, abajo a la derecha: indican cuántos átomos hay de ese elemento'],
+  a:[2,3,1,0],
+  h:['Los símbolos representan a los elementos.','Los subíndices cuentan átomos.','Los paréntesis agrupan un grupo que se repite, como (OH).','El coeficiente va delante y multiplica toda la molécula.']},
+ g12:{t:'vf',emo:'✔️',title:'Verdadero o falso: nomenclatura',
+  inst:'Toca VERDADERO o FALSO.',
+  items:[
+   ['La nomenclatura tradicional da dos nombres: uno genérico y otro específico.',true,'Genérico: la función (óxido). Específico: los elementos (de litio, férrico…).'],
+   ['Si un elemento tiene dos valencias, la terminación «oso» se usa para la mayor.',false,'«Oso» es para la menor valencia e «ico» para la mayor.'],
+   ['En la nomenclatura Stock, el número de oxidación se escribe en romanos y entre paréntesis.',true,'Por ejemplo: óxido de hierro (III).'],
+   ['En la nomenclatura IUPAC, los átomos se indican con números romanos.',false,'IUPAC usa prefijos griegos: mono, di, tri, tetra…'],
+   ['En IUPAC, el prefijo «tri» significa tres.',true,'mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octa 8.']]},
+ g13:{t:'fill',emo:'📝',title:'Completamos: nomenclatura',
+  inst:'Escribe la palabra que falta.',
+  items:[
+   ['Si un elemento tiene ___ valencias, se usan las terminaciones «oso» e «ico».',['dos','2'],'Menor y mayor: son dos.'],
+   ['Para la mayor valencia se usa la terminación «___».',['ico','-ico'],'oso es para la menor.'],
+   ['Para la menor valencia se usa la terminación «___».',['oso','-oso'],'ico es para la mayor.'],
+   ['En la nomenclatura Stock, el número de oxidación se escribe en números ___.',['romanos','numeros romanos'],'I, II, III, IV…'],
+   ['El compuesto Li₂O se llama óxido de ___.',['litio'],'Li es el símbolo del litio.']]},
+ g14:{t:'match',list:false,emo:'🧪',title:'Emparejamos: fórmula ↔ nombre',
+  inst:'Elige el nombre de cada fórmula.',
+  A:['Li₂O','H₂SO₄','Al(OH)₃'],
+  B:['óxido de litio','ácido sulfúrico','hidróxido de aluminio','óxido de aluminio'],a:[0,1,2],
+  h:['Li = litio y O = oxígeno: óxido de litio.','Dos H, un S y cuatro O: ácido sulfúrico.','Tiene el grupo (OH) tres veces: hidróxido de aluminio.']}
+};
+
+/* ---------- ilustraciones ---------- */
+function svgFrutas(){
+ return '<svg viewBox="0 0 360 140" role="img" aria-label="Frutas: plátano, naranja, uvas, manzana" style="width:100%;max-width:520px;display:block;margin:8px auto">'+
+ '<path d="M30 95 Q50 40 100 30 Q80 60 60 105 Q45 110 30 95Z" fill="#F7D84A" stroke="#B89A12" stroke-width="3"/><path d="M100 30 l8 -8" stroke="#6b4a00" stroke-width="5" stroke-linecap="round"/>'+
+ '<circle cx="150" cy="85" r="30" fill="#F59A23" stroke="#C06A00" stroke-width="3"/><path d="M150 55 q8 -12 18 -8 q-6 10 -18 8Z" fill="#3F9B45"/>'+
+ '<g fill="#7B3FA0" stroke="#4d2569" stroke-width="2"><circle cx="215" cy="70" r="11"/><circle cx="240" cy="70" r="11"/><circle cx="228" cy="92" r="11"/><circle cx="203" cy="92" r="11"/><circle cx="253" cy="92" r="11"/><circle cx="228" cy="114" r="11"/></g><path d="M228 60 q2 -18 14 -22" stroke="#3F9B45" stroke-width="4" fill="none"/>'+
+ '<path d="M310 52 q-34 -10 -42 24 q4 40 38 42 q34 -2 38 -42 q-8 -34 -34 -24Z" fill="#D2352B" stroke="#8d1d16" stroke-width="3"/><path d="M310 52 q-2 -14 8 -20" stroke="#6b4a00" stroke-width="4" fill="none"/><path d="M314 40 q14 -8 22 2 q-12 8 -22 -2Z" fill="#3F9B45"/></svg>';
+}
+function svgEstados(){
+ function dots(kind,x0){
+  var o='',i,j,fill=['#2E75B6','#D9541E','#2E9E44'][kind];
+  if(kind==0){for(i=0;i<5;i++)for(j=0;j<5;j++)o+='<circle cx="'+(x0+16+i*16)+'" cy="'+(36+j*16)+'" r="6"/>';}
+  else if(kind==1){var p=[[0,2],[1,3],[2,1],[3,3],[4,2],[0,4],[1,1],[2,4],[3,1],[4,4],[2,2],[3,2],[1,2],[0,3],[4,1]];
+   p.forEach(function(q,k){o+='<circle cx="'+(x0+16+q[0]*16+(k%2)*3)+'" cy="'+(44+q[1]*13+(k%3)*2)+'" r="6"/>';});}
+  else{var g=[[14,40],[70,50],[40,70],[85,90],[20,100],[60,108],[95,38],[30,56],[78,72],[50,38]];
+   g.forEach(function(q){o+='<circle cx="'+(x0+q[0])+'" cy="'+q[1]+'" r="6"/>';});}
+  return '<g fill="'+fill+'">'+o+'</g>';
+ }
+ return '<svg viewBox="0 0 360 150" role="img" aria-label="Partículas en sólido, líquido y gas" style="width:100%;max-width:560px;display:block;margin:8px auto">'+
+ '<g fill="none" stroke="#9DB8DD" stroke-width="3"><rect x="6" y="26" width="108" height="100" rx="6"/><path d="M126 26v100h108V26" /><rect x="246" y="26" width="108" height="100" rx="6"/></g>'+
+ dots(0,6)+dots(1,126)+dots(2,246)+
+ '<g font-size="15" font-weight="800" fill="#1B2A6B" text-anchor="middle"><text x="60" y="17">SÓLIDO</text><text x="180" y="17">LÍQUIDO</text><text x="300" y="17">GASEOSO</text></g></svg>';
+}
+function svgClasif(){
+ function b(x,y,w,t,c,f){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="9" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(y+22)+'" text-anchor="middle" font-size="'+(f||14)+'" font-weight="800" fill="#fff">'+t+'</text>';}
+ function l(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="#9DB8DD" stroke-width="3" fill="none"/>';}
+ return '<svg viewBox="0 0 390 225" role="img" aria-label="Clasificación de la materia" style="width:100%;max-width:580px;display:block;margin:8px auto">'+
+ l(195,40,95,80)+l(195,40,295,80)+l(95,114,48,150)+l(95,114,140,150)+l(295,114,243,150)+l(295,114,340,150)+
+ b(135,6,120,'MATERIA','#1B2A6B')+b(20,80,150,'SUSTANCIA PURA','#2E75B6')+b(220,80,150,'MEZCLA','#2E75B6')+
+ b(4,150,88,'Elementos','#D9541E',13)+b(96,150,92,'Compuestos','#D9541E',13)+b(196,150,94,'Homogénea','#2E9E44',13)+b(294,150,92,'Heterogénea','#2E9E44',13)+
+ '<g font-size="11.5" fill="#555" text-anchor="middle"><text x="48" y="203">ej.: Fe, O₂</text><text x="142" y="203">ej.: H₂O</text><text x="243" y="203">ej.: chicha</text><text x="340" y="203">ej.: aceite+agua</text></g></svg>';
+}
+
+/* ---------- páginas ---------- */
+var PAGES = [
+{id:'portada',t:'Portada',h:
+'<div class="cover"><div class="flask">⚗️</div><h1 class="bt">LA QUÍMICA Y NUESTRO ENTORNO</h1><p class="sub">Libro digital inteligente<br>Educación Secundaria Comunitaria Productiva · Área: Química<br>Tercer año de escolaridad</p>'+
+ '<div class="box blue"><p><b>¿Cómo se usa este libro?</b></p><ul><li>Toca <b>SIGUIENTE ➡️</b> para pasar de página.</li><li>Toca <b>🔊 ESCUCHAR</b> y la profe te explica cada página.</li><li>En las actividades toca <b>REVISAR</b>: te dirá si está bien o mal y te dará una pista.</li><li>Al final de cada parte toca <b>⭐ VER MI NOTA</b>.</li></ul></div>'+
+ '<p class="note" style="text-align:center">Tu avance se guarda solo en este celular. Nadie más ve tus respuestas.</p></div>',
+ n:'Hola, bienvenido a tu libro digital de Química. Yo soy tu profe y voy a acompañarte en cada página. Este libro se llama La química y nuestro entorno. Aprenderás qué es la química, cómo se clasifica la materia, cómo se escriben los símbolos y las fórmulas, y cómo se les pone nombre a los compuestos. En cada página puedes tocar el botón morado para escuchar mi explicación. Cuando llegues a una actividad, primero intenta tú solo; después toca el botón Revisar y yo te diré si vas bien. Si te equivocas, no pasa nada: lee la pista e inténtalo otra vez. Equivocarse es parte de aprender. Toca Siguiente para comenzar.'},
+{id:'indice',t:'Índice',h:'%%INDICE%%',n:'Esta es la página del índice. Aquí está ordenado todo el libro, desde lo más general hasta lo más específico. Primero va una práctica sobre la química de las frutas. Después viene la teoría, dividida en tres grandes temas: uno, explorando la química; dos, la materia; y tres, notación y nomenclatura química. Después de cada parte importante hay actividades para que practiques lo aprendido. Puedes tocar cualquier título para ir directo a esa página, o avanzar con el botón Siguiente, que es lo que te recomiendo para que no se te escape nada.'},
+{id:'practica',t:'Práctica: la química en nuestro entorno',h:
+'<h2>PRÁCTICA</h2><h3>La química presente en nuestro entorno</h3>'+
+'<p>La química es una parte integral de nuestra alimentación diaria. Algunos alimentos, como las frutas, contienen una variedad de elementos y compuestos químicos.</p>'+svgFrutas()+
+'<ul class="ls"><li>Los <b>plátanos</b> son ricos en <b>potasio (K)</b>, que ayuda a la función muscular y nerviosa.</li>'+
+'<li>Las <b>naranjas</b> y los <b>limones</b> son ricos en <b>vitamina C</b>, un compuesto antioxidante que ayuda a fortalecer el sistema inmunológico.</li>'+
+'<li>Las <b>uvas</b> y las <b>bayas</b> son fuentes de antioxidantes como los <b>flavonoides</b>, que contienen elementos como el carbono (C), el hidrógeno (H) y el oxígeno (O).</li>'+
+'<li>Las <b>manzanas</b> contienen <b>hierro (Fe)</b> en pequeña cantidad; este elemento ayuda en la producción de hemoglobina.</li></ul>'+
+'<p>Cuando disfrutamos de diferentes frutas, no solo saboreamos su dulzura natural, sino que también incorporamos una serie de elementos químicos esenciales para nuestro bienestar.</p>',
+ n:'Empezamos con una práctica. La química no está solo en el laboratorio: está en lo que comes todos los días. Mira las frutas del dibujo. Los plátanos son ricos en potasio, cuyo símbolo es K mayúscula. El potasio ayuda a que tus músculos y tus nervios funcionen bien. Las naranjas y los limones tienen vitamina C, un compuesto antioxidante que ayuda a que tus defensas estén fuertes. Las uvas y las bayas tienen flavonoides, que están formados por carbono, hidrógeno y oxígeno. Y las manzanas tienen un poquito de hierro, cuyo símbolo es Fe, que ayuda a producir hemoglobina, la sustancia de la sangre que lleva el oxígeno. Fíjate en algo importante: un elemento es un tipo de materia con un símbolo, como K o Fe, y un compuesto, como la vitamina C, está formado por varios elementos. Más adelante estudiaremos eso con detalle. Cuando comes frutas, estás incorporando química a tu cuerpo.'},
+{id:'act1',t:'Actividad de la práctica',b:['g1'],o:[['Las carnes contienen un elemento químico importante para nuestro organismo. ¿Cuál es y por qué es importante?','Investigamos: ¿qué componentes químicos importantes hay en nuestra vida diaria? Escribe al menos tres.']],
+ h:'<h2>ACTIVIDAD</h2><p>Primero emparejamos y luego respondemos con nuestras palabras.</p>',
+ n:'Ahora te toca a ti. En esta actividad vas a emparejar cada alimento de la columna A con su elemento o compuesto de la columna B. Lee primero todas las opciones de la columna B. Después elige la letra que corresponde a cada fila. Un consejo: empieza por las que estés más seguro y deja para el final las difíciles. Ten cuidado con el hierro: aparece dos veces, una vez en gran cantidad y otra vez en pequeña cantidad. Piensa cuál alimento es una fuente rica de hierro y cuál tiene solo un poquito. Cuando termines, toca Revisar. Más abajo hay dos preguntas para escribir con tus palabras: puedes contestar qué elemento importante tienen las carnes y para qué sirve en tu cuerpo, y buscar otros componentes químicos de tu vida diaria. Esas respuestas no se corrigen con botón, pero te ayudan a pensar.'},
+{id:'t1',t:'1. Explorando la química',h:
+'<h2>TEORÍA</h2><h2 class="part">1. Explorando la química</h2><h3>1.1 Concepto de química</h3>'+
+'<div class="box blue"><p>La <b>química</b> es la ciencia que estudia la <b>materia</b>, su <b>composición</b>, sus <b>propiedades</b> y las <b>transformaciones</b> que ocurren en ella.</p></div>'+
+'<h3>1.2 Etapas históricas de la química</h3>'+
+'<div class="st2"><div class="et"><b>🔥 Etapa primitiva</b><br>Probablemente, el dominio de la química se inicia con el descubrimiento del fuego.</div>'+
+'<div class="et"><b>🌍 Etapa antigua</b><br>Los filósofos griegos propusieron que la materia estaba compuesta por tierra, agua, aire y fuego.</div>'+
+'<div class="et"><b>🪙 Etapa de la alquimia</b><br>Los alquimistas buscaban la piedra filosofal, un material legendario capaz de transmutar metales en oro y otorgar la inmortalidad.</div>'+
+'<div class="et"><b>💊 Etapa de la iatroquímica</b><br>Fusionó la química y la medicina en un intento por explicar la fisiología humana y tratar enfermedades mediante principios químicos.</div>'+
+'<div class="et"><b>🕯️ Etapa del flogisto</b><br>El principal objetivo de esta época fue explicar el fenómeno de la combustión, que Georg Ernst Stahl atribuyó a una sustancia llamada «flogisto». Años después, Lavoisier demostró que esta idea era incorrecta.</div>'+
+'<div class="et"><b>🔬 Etapa de la química moderna</b><br>Bajo las ideas de Lavoisier, se establece la química como una ciencia; él propone el concepto de elemento y la ley de la conservación de la materia.</div></div>'+'<div class="box yellow"><p class="bx-t">🧭 ¿Para qué sirve la química?</p><p>La química está en los <b>alimentos</b> que comemos, en los <b>medicamentos</b>, en el <b>jabón</b> y los productos de limpieza, en los <b>combustibles</b> y en los <b>materiales</b> de tu celular. También ayuda a cuidar el <b>medio ambiente</b>. En Bolivia es muy importante en la <b>minería</b> (estaño, plata, zinc, oro), en el <b>gas natural</b> y en el aprovechamiento del <b>litio</b> del Salar de Uyuni.</p></div><h4 class="ehd">Algunas ramas de la química</h4><ul class="ls"><li><b>Química inorgánica:</b> estudia los minerales y la mayoría de los elementos y compuestos que no vienen de seres vivos (óxidos, ácidos, sales).</li><li><b>Química orgánica:</b> estudia los compuestos del carbono (alcoholes, azúcares, plásticos, combustibles).</li><li><b>Bioquímica:</b> estudia las reacciones químicas de los seres vivos.</li><li><b>Química analítica:</b> determina de qué y cuánto está hecha una muestra.</li><li><b>Fisicoquímica:</b> relaciona la química con la energía y la física.</li></ul><div class="box blue"><p class="bx-t" style="color:#2E75B6">📅 Para ubicarnos en el tiempo (aproximado)</p><p>Alquimia: desde la antigüedad hasta el siglo XVII · Iatroquímica: siglos XVI y XVII (Paracelso) · Flogisto: siglo XVIII · Química moderna: desde finales del siglo XVIII, con Lavoisier.</p><p>Lavoisier mostró, con balanzas muy precisas, que al quemar una sustancia en un recipiente cerrado la masa total no cambia: la materia no se crea ni se destruye, solo se transforma.</p></div>',
+ n2:'Además, mira el recuadro de para qué sirve la química. La química está en tus alimentos, en los medicamentos, en el jabón y en los combustibles. En Bolivia es clave en la minería, en el gas natural y en el litio del Salar de Uyuni. Hay varias ramas: la inorgánica estudia minerales y compuestos que no vienen de seres vivos; la orgánica estudia los compuestos del carbono; la bioquímica, las reacciones de los seres vivos; la analítica averigua de qué está hecha una muestra; y la fisicoquímica une química y física. Y fíjate en esta idea de Lavoisier: si quemas algo en un recipiente cerrado, la masa total no cambia. La materia no se crea ni se destruye, solo se transforma.',
+ n:'Comenzamos la teoría con el primer gran tema: explorando la química. Primero, el concepto. La química es la ciencia que estudia la materia, es decir, de qué está hecho todo lo que nos rodea, cuál es su composición, qué propiedades tiene y cómo se transforma. Ahora veamos su historia, que tiene seis etapas, en orden. Primera, la etapa primitiva: probablemente la química empezó cuando el ser humano descubrió el fuego. Segunda, la etapa antigua: los filósofos griegos propusieron que todo estaba hecho de cuatro cosas, tierra, agua, aire y fuego. Tercera, la alquimia: los alquimistas buscaban la piedra filosofal para convertir metales en oro y lograr la inmortalidad. Aunque no lo consiguieron, aprendieron muchos procesos de laboratorio. Cuarta, la iatroquímica: unió la química con la medicina para tratar enfermedades. Quinta, la etapa del flogisto: se quiso explicar la combustión con una sustancia imaginaria llamada flogisto, propuesta por Georg Ernst Stahl. Y sexta, la química moderna: Lavoisier demostró que el flogisto no existía, definió el concepto de elemento y enunció la ley de conservación de la materia. Con él la química se volvió una ciencia. Fíjate que cada etapa corrige o mejora a la anterior: así avanza la ciencia.'},
+{id:'act2',t:'Actividad: etapas',b:['g2'],h:'<h2>ACTIVIDAD</h2><p>Repasamos las etapas históricas de la química.</p>',
+ n:'Vamos a repasar la historia de la química. Tienes seis etapas en la columna A y seis características en la columna B. Una pista para razonar: busca en cada característica una palabra clave. Piedra filosofal te lleva a la alquimia. Tierra, agua, aire y fuego te llevan a los filósofos griegos. La palabra combustión te lleva al flogisto. La medicina te lleva a la iatroquímica. El fuego descubierto te lleva a la etapa primitiva. Y el concepto de elemento te lleva a Lavoisier y la química moderna. Cuando termines, toca Revisar y mira las pistas de lo que falló.'},
+{id:'t2',t:'2. La materia',h:
+'<h2 class="part">2. La materia</h2><h3>2.1 Concepto de materia</h3>'+
+'<div class="box blue"><p>La <b>materia</b> es todo lo que ocupa un lugar en el espacio y posee masa cuantificable.</p></div>'+
+'<h3>Propiedades de la materia</h3>'+
+'<div class="box yellow"><p class="bx-t">Propiedades generales</p><p>Las tiene toda la materia; <b>no sirven para distinguir</b> una sustancia de otra.</p><p><b>Masa · Volumen · Peso · Inercia · Porosidad · Elasticidad · Tamaño</b></p></div>'+
+'<div class="box green"><p class="bx-t" style="color:#2E7D32">Propiedades específicas</p><p>Cada sustancia tiene las suyas; <b>sirven para identificarla</b>.</p>'+
+'<p><b>Propiedades físicas</b> (no cambian la sustancia): color, olor, sabor, densidad, dureza, punto de fusión, punto de ebullición…</p>'+
+'<p><b>Propiedades químicas</b> (describen cómo reacciona): reactividad, inflamabilidad…</p></div>'+
+'<p class="note">Nota: la presión no es una propiedad propia de una sustancia, sino una condición del lugar donde está (por ejemplo, la presión atmosférica).</p>'+'<h4 class="ehd">Comparamos las propiedades</h4><table class="rt"><thead><tr><th>Propiedad</th><th>¿Distingue sustancias?</th><th>Ejemplos</th></tr></thead><tbody><tr><td data-l="Propiedad" class="first">General</td><td data-l="¿Distingue?">No, la tiene toda la materia</td><td data-l="Ejemplos">masa, volumen, peso, inercia</td></tr><tr><td data-l="Propiedad" class="first">Específica física</td><td data-l="¿Distingue?">Sí, sin cambiar la sustancia</td><td data-l="Ejemplos">color, densidad, punto de fusión</td></tr><tr><td data-l="Propiedad" class="first">Específica química</td><td data-l="¿Distingue?">Sí, al reaccionar</td><td data-l="Ejemplos">inflamabilidad, reactividad</td></tr></tbody></table><div class="box orange"><p class="bx-t">🔄 Cambios de la materia</p><p><b>Cambio físico:</b> cambia el aspecto, la forma o el estado, pero la sustancia sigue siendo la misma. Ejemplos: romper una hoja, disolver sal en agua, derretir hielo.</p><p><b>Cambio químico:</b> se forman sustancias nuevas. Señales: cambia el color o el olor, se desprende un gas, aparece calor o luz, se forma un sólido nuevo. Ejemplos: quemar madera, que se oxide un clavo, cocinar un huevo.</p></div><div class="box blue"><p><b>Elemento y compuesto.</b> Un <b>elemento</b> está formado por un solo tipo de átomo (Fe, O₂, Au). Un <b>compuesto</b> está formado por átomos de dos o más elementos unidos químicamente en proporción fija (H₂O, CO₂, NaCl).</p></div>',
+ n2:'Para entender mejor, mira la tabla que compara las propiedades: las generales no distinguen sustancias, las específicas sí. También agregué el recuadro de los cambios de la materia. Un cambio físico modifica el aspecto o el estado, pero la sustancia sigue siendo la misma, como derretir hielo. Un cambio químico forma sustancias nuevas. Para reconocerlo busca señales: cambio de color o de olor, desprendimiento de gas, calor o luz, o un sólido nuevo. Y repasa la diferencia entre elemento y compuesto. Un elemento tiene un solo tipo de átomo, como el hierro o el oro. Un compuesto tiene átomos de varios elementos unidos en proporción fija, como el agua o la sal común.',
+ n:'Pasamos al segundo tema: la materia. La materia es todo lo que ocupa un lugar en el espacio y tiene masa. Tu mochila, el agua, el aire y tú mismo son materia. Las propiedades de la materia se dividen en dos grupos. Las generales son las que tiene toda la materia, sea cual sea: la masa, el volumen, el peso, la inercia, la porosidad, la elasticidad y el tamaño. Como todo tiene masa y volumen, estas propiedades no sirven para distinguir una sustancia de otra: no puedes reconocer el agua solo por su volumen. En cambio, las propiedades específicas son propias de cada sustancia, y por eso sirven para identificarla. Se dividen en físicas y químicas. Las físicas se pueden observar o medir sin cambiar la sustancia, por ejemplo el color, el olor, la densidad o el punto de fusión. Las químicas describen cómo se comporta una sustancia al reaccionar, por ejemplo la inflamabilidad, que es la capacidad de arder, y la reactividad. Ojo con la presión: no es una propiedad de la sustancia, sino una condición del lugar donde se encuentra. Una buena regla para recordar: si sirve para distinguir una sustancia de otra, es específica.'},
+{id:'act3',t:'Actividad: la materia',b:['g3'],h:'<h2>ACTIVIDAD</h2><p>Revisamos lo que aprendimos sobre la materia y sus propiedades.</p>',
+ n:'Primera actividad de la materia: verdadero o falso. Lee cada afirmación con calma. Para decidir, usa estas ideas. Una: la materia ocupa lugar y tiene masa. Dos: las propiedades generales las tiene toda la materia y no distinguen sustancias. Tres: las propiedades específicas sí distinguen sustancias. Y cuatro: las propiedades químicas tienen que ver con reaccionar, como arder. Si una afirmación dice que la química estudia solo algo, desconfía de la palabra solo o únicamente y revisa si es tan limitada. Toca Verdadero o Falso en cada una y luego Revisar.'},
+{id:'act4',t:'Actividad: cambios físicos y químicos',b:['g4','g4o'],
+ h:'<h2>ACTIVIDAD</h2><div class="box orange"><p class="bx-t">Para recordar</p><p>Un <b>cambio físico</b> modifica el aspecto o el estado, pero la sustancia sigue siendo la misma. Un <b>cambio químico</b> forma sustancias nuevas.</p></div>',
+ n:'Ahora vamos a identificar procesos de la vida diaria. Una aclaración: en la actividad del libro se habla de propiedades, pero lo que se pide aquí es decidir si cada proceso es un cambio físico o un cambio químico. Tienes que completar cada oración escribiendo una sola palabra: físico o químico. Para razonar, hazte esta pregunta: después del proceso, ¿sigue siendo la misma sustancia? Si sigue siendo la misma y solo cambió de estado o de aspecto, es físico. Si aparecen sustancias nuevas, por ejemplo si cambia el color, el olor, se desprende gas o se libera energía, es químico. Piensa en el hielo: sigue siendo agua. Piensa en una manzana que se pone oscura: ya es otra cosa. Cuando termines toca Revisar, y después escribe tus justificaciones en las cajas de abajo. Justificar es explicar el porqué con tus palabras, y eso es lo más importante de la actividad.'},
+{id:'t21',t:'2.2 Clasificación de la materia',h:
+'<h3>2.2 Clasificación de la materia</h3><p>La materia puede presentarse como <b>sustancia pura</b> o como una <b>mezcla</b>.</p>'+svgClasif()+
+'<div class="box blue"><p><b>a) Sustancia pura:</b> está compuesta por un solo tipo de materia con una composición <b>fija o constante</b>. Se clasifica en <b>elementos</b> y <b>compuestos</b>.</p></div>'+
+'<div class="box green"><p><b>b) Mezclas:</b> son combinaciones de dos o más sustancias puras en las que <b>cada componente conserva sus propiedades</b>; no tienen una composición fija. Se clasifican en homogéneas y heterogéneas.</p>'+
+'<ul><li><b>Mezclas homogéneas:</b> sus componentes están distribuidos uniformemente, por lo que no se distinguen a simple vista y presentan una <b>fase única</b>. También se conocen como <b>soluciones</b> o <b>disoluciones</b>.</li>'+
+'<li><b>Mezclas heterogéneas:</b> sus componentes no están distribuidos uniformemente, por lo que se pueden observar sus diferentes fases a simple vista.</li></ul></div>'+
+'<div class="exc"><p class="ex-t">Ejemplo</p><p>En el departamento de Cochabamba se encuentra el restaurante de Elma, una mujer comerciante que elabora la <b>chicha</b>, una bebida tradicional que se prepara mezclando principalmente maíz fermentado y agua. ¿Qué tipo de mezcla se obtiene?</p>'+
+'<p class="expl"><b>Respuesta:</b> es una <b>mezcla homogénea</b>, porque, una vez preparada y filtrada, el maíz fermentado y el agua forman una sola fase con sus componentes distribuidos uniformemente.</p></div>'+'<div class="box green"><p class="bx-t" style="color:#2E7D32">🧰 ¿Cómo se separan las mezclas? (métodos físicos)</p><ul><li><b>Tamizado:</b> separa sólidos de distinto tamaño (quinua y maíz).</li><li><b>Filtración:</b> separa un sólido que no se disuelve de un líquido (colar el jugo).</li><li><b>Decantación:</b> separa líquidos que no se mezclan (aceite y agua).</li><li><b>Evaporación:</b> deja la sal al evaporar el agua de una solución.</li><li><b>Imantación:</b> un imán separa limaduras de hierro de otros sólidos.</li></ul><p class="note">Como los componentes conservan sus propiedades, las mezclas se separan sin reacciones químicas.</p></div><table class="rt"><thead><tr><th>Mezcla</th><th>Tipo</th><th>¿Por qué?</th></tr></thead><tbody><tr><td data-l="Mezcla" class="first">Agua con azúcar</td><td data-l="Tipo">Homogénea</td><td data-l="¿Por qué?">una sola fase</td></tr><tr><td data-l="Mezcla" class="first">Ensalada</td><td data-l="Tipo">Heterogénea</td><td data-l="¿Por qué?">se ven los componentes</td></tr><tr><td data-l="Mezcla" class="first">Aire limpio</td><td data-l="Tipo">Homogénea</td><td data-l="¿Por qué?">mezcla de gases, una sola fase</td></tr><tr><td data-l="Mezcla" class="first">Agua con arena</td><td data-l="Tipo">Heterogénea</td><td data-l="¿Por qué?">la arena se ve y se deposita</td></tr></tbody></table>',
+ n2:'Para completar el tema, mira los métodos de separación de mezclas. Como en una mezcla cada componente conserva sus propiedades, se pueden separar por métodos físicos. El tamizado separa sólidos de distinto tamaño, como la quinua y el maíz. La filtración separa un sólido que no se disuelve de un líquido. La decantación separa líquidos que no se mezclan, como el aceite y el agua. La evaporación deja la sal cuando se va el agua. Y un imán separa el hierro. Revisa también la tabla de ejemplos de mezclas: siempre se decide mirando cuántas fases hay.',
+ n:'Ahora clasificamos la materia, y el dibujo te ayuda a ver todo de un vistazo. Toda la materia es una sustancia pura o una mezcla. Una sustancia pura tiene un solo tipo de materia y su composición es fija, siempre igual. Puede ser un elemento, como el oxígeno o el hierro, o un compuesto, como el agua, que está formado por dos elementos unidos. En cambio, una mezcla combina dos o más sustancias puras, y lo importante es que cada una conserva sus propiedades, y la composición puede variar. Por ejemplo, puedes hacer un jugo más dulce o menos dulce. Las mezclas son de dos tipos. En la homogénea tienes una sola fase y no distingues los componentes a simple vista; también se llama solución o disolución. En la heterogénea ves fases distintas, como el aceite flotando sobre el agua. Fíjate ahora en el ejemplo de la chicha de Cochabamba. Ya preparada y filtrada, la chicha se ve como un solo líquido: una sola fase. Por eso es una mezcla homogénea. La razón no es que el maíz esté fermentado, sino que los componentes quedaron distribuidos de manera uniforme. Para clasificar una mezcla, siempre hazte esta pregunta: ¿veo una sola fase o varias?'},
+{id:'act5',t:'Actividad: clasificación',b:['g5'],h:'<h2>ACTIVIDAD</h2><p>Completamos lo que aprendimos sobre la clasificación de la materia.</p>',
+ n:'Esta actividad es de completar con una o dos palabras. Lee cada oración y piensa qué palabra clave falta. No importa si escribes con mayúscula o sin tilde, la profe lo entiende igual. Una ayuda para razonar: recuerda el esquema. La sustancia pura se divide en elementos y compuestos. La mezcla se divide en homogénea y heterogénea. Y recuerda dos ideas: la sustancia pura tiene composición fija, y en una mezcla cada componente conserva sus propiedades. Escribe tus respuestas y toca Revisar.'},
+{id:'act6',t:'Actividad: mezclas cotidianas',b:['g6','g6o'],h:'<h2>ACTIVIDAD</h2><p>Relacionamos los conceptos de mezclas con situaciones cotidianas de Bolivia.</p>',
+ n:'Ahora aplicamos lo aprendido a situaciones de Bolivia con una actividad de opción múltiple: de las cuatro opciones, solo una es correcta. Primera: la quinua mezclada con granos de maíz. Segunda: jugo de naranja con agua, como los que se venden en Santa Cruz. Y tercera: aceite de soya con agua, como lo produce un emprendedor del Chaco. Para decidir, imagina el vaso o el recipiente y pregúntate: ¿veo una sola fase o veo partes diferentes? Lee todas las opciones antes de tocar una, porque algunas suenan bien pero tienen un error en la razón. Después de tocar Revisar, escribe una breve explicación. En la primera, piensa qué método físico podrías usar para separar granos de distinto tamaño. Una explicación completa siempre tiene dos partes: la respuesta y el porqué.'},
+{id:'t22',t:'2.3 Estados de la materia',h:
+'<h3>2.3 Estados de la materia</h3><p>La materia se puede presentar en estado <b>sólido</b>, <b>líquido</b> o <b>gaseoso</b>.</p>'+svgEstados()+
+'<div class="box blue"><p><b>🧱 Sólido:</b> tiene forma y volumen permanentes, con estructura rígida. No se adapta a la forma del recipiente que lo contiene.</p><p class="note">Ejemplos: metal, madera, piedra.</p></div>'+
+'<div class="box green"><p><b>💧 Líquido:</b> tiene un volumen definido, pero no una forma fija. Toma la forma del recipiente que lo contiene.</p><p class="note">Ejemplos: agua, alcohol, aceite.</p></div>'+
+'<div class="box orange"><p><b>💨 Gaseoso:</b> no tiene forma ni volumen definido. Se expande en el recipiente para llenar todo el espacio disponible.</p><p class="note">Ejemplo: el aire es una mezcla de gases como el nitrógeno y el oxígeno.</p></div>'+
+'<p class="note">Fuente: Ministerio de Educación de Bolivia (2024)</p>'+
+'<div class="exc"><p class="ex-t">Ejemplo</p><p>En la región del Chaco hay días muy calurosos. Un joven saca un chocolate de su mochila y observa que está en estado líquido. ¿Por qué sucedió el cambio de estado sólido a líquido?</p>'+
+'<p class="expl"><b>Respuesta:</b> debido a las altas temperaturas los chocolates se derriten, porque el calor supera su punto de fusión y lo mantiene en estado líquido.</p></div>'+'<div class="box yellow"><p class="bx-t">🌡️ Cambios de estado</p><p><b>Fusión:</b> sólido → líquido (el hielo se derrite).<br><b>Solidificación:</b> líquido → sólido (el agua se congela).<br><b>Vaporización:</b> líquido → gas (hervir o evaporar).<br><b>Condensación:</b> gas → líquido (gotas en un vaso frío).<br><b>Sublimación:</b> sólido → gas directamente (la naftalina).</p><p>Todos son <b>cambios físicos</b>: la sustancia no cambia, solo su estado. Se producen al calentar o enfriar, o al cambiar la presión.</p></div><div class="box blue"><p><b>Dato curioso:</b> el agua es la única sustancia común que vemos en los tres estados en la naturaleza: hielo en los nevados, agua líquida en los ríos y vapor en las nubes.</p></div>',
+ n2:'Además, mira los cambios de estado. Fusión es pasar de sólido a líquido. Solidificación, de líquido a sólido. Vaporización, de líquido a gas. Condensación, de gas a líquido. Y sublimación, de sólido a gas sin pasar por líquido. Todos son cambios físicos, porque la sustancia sigue siendo la misma. El agua es un buen ejemplo: hielo en los nevados, agua en los ríos y vapor en las nubes.',
+ n:'Ahora veamos los tres estados de la materia. Mira el dibujo con las partículas, que son las partículas diminutas que forman toda la materia. En el sólido, las partículas están muy juntas y ordenadas, por eso el sólido tiene forma y volumen propios. Una piedra, un metal o la madera no cambian de forma si los pasas a otro recipiente. En el líquido, las partículas están juntas pero se deslizan unas sobre otras. Por eso el líquido tiene volumen definido, pero toma la forma del recipiente, como el agua, el alcohol o el aceite. En el gas, las partículas están muy separadas y se mueven libres, así que el gas se expande hasta llenar todo el espacio. El aire es un ejemplo: una mezcla de gases como el nitrógeno y el oxígeno. Y ahora el ejemplo del chocolate en el Chaco. El chocolate es sólido a temperatura normal. Cada sustancia tiene una temperatura de fusión: cuando el calor la supera, el sólido pasa a líquido. En el Chaco hace tanto calor que se supera el punto de fusión del chocolate, y se derrite. Es un cambio físico: sigue siendo chocolate.'},
+{id:'act7',t:'Actividad: estados de la materia',b:['g7'],h:'<h2>ACTIVIDAD</h2><p>Reconocemos el estado de la materia en objetos cotidianos.</p>',
+ n:'Vamos a practicar los estados de la materia. En cada fila hay un material. Elige si está en estado sólido, líquido o gaseoso. Para razonar, hazte tres preguntas. Una: ¿mantiene su forma si lo cambio de lugar? Si sí, es sólido. Dos: ¿toma la forma del recipiente pero ocupa siempre el mismo volumen? Entonces es líquido. Tres: ¿se expande y llena todo el espacio? Entonces es gas. Piensa con calma en cada material y toca Revisar.'},
+{id:'act8',t:'Actividad: más sobre los estados',b:['g8','g8o'],h:'<h2>ACTIVIDAD</h2><p>Verificamos lo aprendido y respondemos con nuestras palabras.</p>',
+ n:'Terminamos el tema de la materia con una actividad doble. Primero, verdadero o falso sobre los estados. Fíjate bien en la forma y el volumen de cada estado, porque casi todas las afirmaciones se resuelven comparando esas dos características. Después, responde con tus palabras. La primera pregunta es sobre el dióxido de carbono, un gas importante para las plantas. Piensa qué hacen las plantas para fabricar su alimento y qué toman del aire para lograrlo. Tienes una ayuda desplegable por si la necesitas. Luego escribe cinco ejemplos de sólidos, cinco de líquidos y cinco de gases que conozcas de tu vida diaria. Pista para los gases: no todos se ven; piensa en lo que respiras y en lo que sale de una cocina.'},
+{id:'t31',t:'3.1 Notación química',h:
+'<h2 class="part">3. Notación y nomenclatura química</h2><h3>3.1 Notación</h3>'+
+'<p class="sub2">Aprendiendo de los símbolos</p>'+
+'<div class="box blue"><p><b>a) Notación de los elementos:</b> es la representación de las sustancias químicas; los elementos se representan mediante <b>símbolos</b>.</p><p><b>b) Símbolo químico:</b> son abreviaturas que representan el nombre de los elementos y están compuestos por <b>una o dos letras</b>; la <b>primera letra se escribe con mayúscula</b>.</p></div>'+
+'<h4 class="ehd">Casos para formar un símbolo</h4>'+
+'<table class="rt"><thead><tr><th>Caso</th><th>Elemento</th><th>Símbolo</th></tr></thead><tbody>'+
+'<tr><td data-l="Caso" class="first">Primera letra del nombre (mayúscula)</td><td data-l="Elemento">Flúor</td><td data-l="Símbolo"><b>F</b></td></tr>'+
+'<tr><td data-l="Caso" class="first">Dos primeras letras (mayúscula y minúscula)</td><td data-l="Elemento">Aluminio</td><td data-l="Símbolo"><b>Al</b></td></tr>'+
+'<tr><td data-l="Caso" class="first">Nombre en latín (Stannum)</td><td data-l="Elemento">Estaño</td><td data-l="Símbolo"><b>Sn</b></td></tr>'+
+'<tr><td data-l="Caso" class="first">Nombre en latín (Kalium)</td><td data-l="Elemento">Potasio</td><td data-l="Símbolo"><b>K</b></td></tr></tbody></table>'+
+'<div class="box yellow"><p class="bx-t">☢️ Elementos mortales y útiles</p><p>Los esposos Curie lograron extraer una pequeña cantidad de <b>polonio</b> del mineral «pechblenda» en 1898 y lo nombraron en honor a Polonia, patria de Marie Curie. El polonio está presente en la naturaleza, absorbido en minerales arcillosos y en materia orgánica.</p>'+
+'<p>La dosis letal para humanos se estima en apenas unos microgramos (menos de 10), lo que lo hace miles de veces más tóxico que el cianuro; algunas estimaciones lo elevan mucho más.</p>'+
+'<p>Los esposos Curie continuaron trabajando con la pechblenda y encontraron otro elemento nuevo, el <b>radio</b>. En la actualidad, su uso médico está restringido a tratar algunos tipos de cáncer en clínicas radiológicas.</p></div>'+'<h4 class="ehd">Algunos símbolos que debes conocer</h4><table class="rt"><thead><tr><th>Elemento</th><th>Símbolo</th><th>Origen</th></tr></thead><tbody><tr><td data-l="Elemento" class="first">Hidrógeno</td><td data-l="Símbolo"><b>H</b></td><td data-l="Origen">primera letra</td></tr><tr><td data-l="Elemento" class="first">Carbono</td><td data-l="Símbolo"><b>C</b></td><td data-l="Origen">primera letra</td></tr><tr><td data-l="Elemento" class="first">Calcio</td><td data-l="Símbolo"><b>Ca</b></td><td data-l="Origen">dos primeras letras</td></tr><tr><td data-l="Elemento" class="first">Litio</td><td data-l="Símbolo"><b>Li</b></td><td data-l="Origen">dos primeras letras</td></tr><tr><td data-l="Elemento" class="first">Sodio</td><td data-l="Símbolo"><b>Na</b></td><td data-l="Origen">natrium (latín)</td></tr><tr><td data-l="Elemento" class="first">Hierro</td><td data-l="Símbolo"><b>Fe</b></td><td data-l="Origen">ferrum (latín)</td></tr><tr><td data-l="Elemento" class="first">Cobre</td><td data-l="Símbolo"><b>Cu</b></td><td data-l="Origen">cuprum (latín)</td></tr><tr><td data-l="Elemento" class="first">Plata</td><td data-l="Símbolo"><b>Ag</b></td><td data-l="Origen">argentum (latín)</td></tr><tr><td data-l="Elemento" class="first">Oro</td><td data-l="Símbolo"><b>Au</b></td><td data-l="Origen">aurum (latín)</td></tr><tr><td data-l="Elemento" class="first">Plomo</td><td data-l="Símbolo"><b>Pb</b></td><td data-l="Origen">plumbum (latín)</td></tr></tbody></table><p class="note">Con los símbolos de dos letras, la mayúscula y la minúscula importan: <b>Co</b> es cobalto, pero <b>CO</b> es monóxido de carbono (dos elementos: C y O).</p>',
+ n2:'Para ampliar, mira la tabla de símbolos que debes conocer. Algunos vienen del español, como H de hidrógeno y Ca de calcio. Otros vienen del latín: sodio es Na por natrium, hierro es Fe por ferrum, cobre es Cu por cuprum, plata es Ag por argentum, oro es Au por aurum y plomo es Pb por plumbum. Y mucho cuidado con las mayúsculas: C o minúscula es cobalto, un solo elemento, pero C O las dos en mayúscula es monóxido de carbono, que tiene dos elementos.',
+ n:'Ahora entramos al tercer tema: notación y nomenclatura química. La notación es la manera de escribir la química. Los elementos se escriben con símbolos, que son abreviaturas de una o dos letras. La regla de oro: la primera letra siempre va en mayúscula, y si hay una segunda, va en minúscula. Hay tres casos para formar un símbolo. Primero: algunos elementos toman la primera letra de su nombre, como el flúor, que es F. Segundo: otros toman las dos primeras letras, como el aluminio, que es A l, mayúscula y minúscula. Y tercero: otros vienen de su nombre en latín. El estaño se decía stannum, y su símbolo es S n. El potasio se decía kalium, y su símbolo es K. Por eso el símbolo no siempre se parece al nombre en español. Y fíjate en el recuadro de los elementos mortales y útiles. Los esposos Curie descubrieron el polonio en mil ochocientos noventa y ocho y lo nombraron en honor a Polonia, el país de Marie Curie. Es tan tóxico que unos pocos microgramos pueden ser letales. También descubrieron el radio, que hoy se usa en medicina para tratar algunos cánceres. Un mismo elemento puede ser peligroso o útil, según cómo se use.'},
+{id:'t31b',t:'Fórmula química',h:
+'<h3>Fórmula química</h3>'+
+'<div class="box blue"><p><b>c) Notación de los compuestos:</b> los compuestos químicos se representan mediante <b>fórmulas químicas</b>.</p><p><b>d) Fórmula química:</b> detalla por escrito la composición de una sustancia según sus elementos.</p></div>'+
+'<p>Una fórmula química se escribe utilizando: <b>símbolos, subíndices, paréntesis</b> (y corchetes).</p>'+
+'<div class="exc"><p class="ex-t">Símbolos</p><p>Son los elementos que componen la sustancia.</p><p class="eqn">Li<sub>2</sub>O → óxido de litio, compuesto por litio (Li) y oxígeno (O).</p></div>'+
+'<div class="exc" style="margin-top:12px"><p class="ex-t">Subíndices</p><p>Son números de menor tamaño que indican cuántos átomos de ese elemento hay en la molécula. Se colocan después de un símbolo, en la parte inferior derecha. Si el subíndice es 1, se sobreentiende.</p><p class="eqn">H<sub>2</sub>SO<sub>4</sub> → ácido sulfúrico: 2 átomos de hidrógeno (H<sub>2</sub>), 1 de azufre (S) y 4 de oxígeno (O<sub>4</sub>).</p></div>'+
+'<div class="exc" style="margin-top:12px"><p class="ex-t">Paréntesis ( )</p><p>Se colocan para indicar las veces que un grupo de átomos se repite en la molécula.</p><p class="eqn">Al(OH)<sub>3</sub> → hidróxido de aluminio: el grupo oxhidrilo o hidroxilo (OH<sup>−</sup>) se repite tres veces.</p></div>'+
+'<div class="exc" style="margin-top:12px"><p class="ex-t">Coeficiente</p><p>Es un número grande que se coloca delante de la fórmula para indicar las veces que se repite la molécula completa. Se emplea para igualar (balancear) ecuaciones químicas.</p><p class="eqn">4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub></p></div>'+'<div class="box green"><p class="bx-t" style="color:#2E7D32">🔎 ¿Cómo leo una fórmula? Paso a paso</p><p>Ejemplo: <b>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b></p><ol><li>Identifico los símbolos: Al, S, O.</li><li>Veo los subíndices: Al<sub>2</sub> → 2 átomos de aluminio.</li><li>Si hay paréntesis, multiplico: (SO<sub>4</sub>)<sub>3</sub> → 3 azufres y 12 oxígenos.</li><li>Total: 2 Al + 3 S + 12 O = 17 átomos.</li></ol></div><div class="box blue"><p><b>Coeficiente y subíndice no son lo mismo.</b> En 2H<sub>2</sub>O el 2 grande indica 2 moléculas de agua; el 2 pequeño indica 2 átomos de hidrógeno en cada molécula. Así, 2H<sub>2</sub>O tiene 4 átomos de H y 2 de O.</p></div><div class="box yellow"><p class="bx-t">⚖️ Balancear una ecuación</p><p>Una ecuación química muestra los <b>reactivos</b> (lo que reacciona) a la izquierda y los <b>productos</b> (lo que se forma) a la derecha. Como la materia se conserva, debe haber los <b>mismos átomos de cada elemento</b> en ambos lados. En 4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub>: a la izquierda hay 4 Fe y 6 O; a la derecha, 4 Fe y 6 O. Está balanceada.</p></div>',
+ n2:'Para entenderlo mejor, mira el paso a paso para leer una fórmula. Tomemos aluminio, paréntesis, S O cuatro, tres. Primero identifica los símbolos: aluminio, azufre y oxígeno. Luego mira los subíndices: dos aluminios. El paréntesis con el tres multiplica todo lo de adentro: tres azufres y doce oxígenos. Eso da diecisiete átomos en total. Y no confundas coeficiente con subíndice: en dos H dos O, el dos grande es el número de moléculas, y el dos pequeño, los átomos de hidrógeno en cada una. Por último, balancear una ecuación significa que haya los mismos átomos de cada elemento a ambos lados de la flecha, porque la materia no se crea ni se destruye.',
+ n:'Ahora pasamos de los elementos a los compuestos. Un compuesto se escribe con una fórmula química, que dice qué elementos tiene y cuántos átomos de cada uno. Una fórmula usa cuatro herramientas. Primera: los símbolos, que indican los elementos. En L i dos O, tenemos litio y oxígeno, y es el óxido de litio. Fíjate en que el litio lleva un dos pequeño abajo: son dos átomos de litio y un átomo de oxígeno. Segunda: los subíndices, que son números pequeños abajo a la derecha del símbolo y cuentan átomos. En el ácido sulfúrico, H dos S O cuatro, hay dos hidrógenos, un azufre y cuatro oxígenos. Si no hay número, significa uno. Tercera: los paréntesis, que sirven para repetir un grupo. En A l, paréntesis, O H, cierra paréntesis, tres, el grupo O H, llamado oxhidrilo o hidroxilo, se repite tres veces: hay un aluminio, tres oxígenos y tres hidrógenos. Cuarta: el coeficiente, un número grande delante de la fórmula, que multiplica la molécula entera. En cuatro Fe más tres O dos, da dos Fe dos O tres, el cuatro significa cuatro átomos de hierro, y se usan para balancear la ecuación, es decir, para que haya los mismos átomos de cada elemento a ambos lados de la flecha. Verifícalo: en el lado izquierdo hay cuatro hierros y seis oxígenos, y en el derecho también cuatro hierros y seis oxígenos. Ahí se ve la conservación de la materia que propuso Lavoisier.'},
+{id:'act9',t:'Actividad: notación química',b:['g9','g10'],h:'<h2>ACTIVIDAD</h2><p>Practicamos la notación de elementos y compuestos.</p>',
+ n:'En esta página tienes dos actividades. La primera es de completar con una palabra. Recuerda que los elementos se representan con símbolos, los compuestos con fórmulas, y que en una fórmula hay números pequeños abajo, llamados subíndices, y números grandes delante, llamados coeficientes. La segunda es emparejar cada elemento con su símbolo. Cada nombre trae entre paréntesis una pista que te dice de dónde sale el símbolo. Si dice primera letra, toma esa letra en mayúscula. Si dice dos primeras letras, mayúscula y minúscula. Si dice nombre en latín, el símbolo sale del nombre latino, no del español. Elige con cuidado y luego toca Revisar.'},
+{id:'act11',t:'Actividad: partes de la fórmula',b:['g11'],h:'<h2>ACTIVIDAD</h2><p>Reconocemos las partes de una fórmula química.</p><div class="gp"><div class="fg"><span class="big">4 Al(OH)<sub>3</sub></span></div><p class="note">Coeficiente 4 · símbolos Al, O, H · paréntesis ( ) · subíndice 3</p></div>',
+ n:'Mira la fórmula del ejemplo: cuatro, A l, paréntesis, O H, cierra paréntesis, tres. Ahí están todas las partes que estudiamos: el cuatro del principio es el coeficiente, los símbolos son aluminio, oxígeno e hidrógeno, el paréntesis agrupa al O H, y el tres pequeño es un subíndice. Ahora empareja cada parte con su función. Para razonar, fíjate en la posición. Lo que está delante y es grande es el coeficiente. Lo que está abajo y es pequeño es el subíndice. Los paréntesis encierran un grupo. Y los símbolos son las letras que nombran a los elementos. Elige y toca Revisar.'},
+{id:'t32',t:'3.2 Nomenclatura',h:
+'<h3>3.2 Nomenclatura de los compuestos</h3>'+
+'<div class="box blue"><p class="bx-t" style="color:#2E75B6">a) Nomenclatura tradicional o clásica</p><p>Recibe dos nombres: <b>genérico</b> y <b>específico</b>.</p><ul><li><b>Nombre genérico:</b> indica el grupo al que pertenece un compuesto. Ejemplo: función óxidos, función ácidos, etc.</li><li><b>Nombre específico:</b> indica los elementos que conforman el compuesto. Ejemplo: férrico, de litio, cuproso, cúprico, etc.</li></ul>'+
+'<p>Si el elemento químico tiene <b>una sola valencia</b>, se escribe el nombre genérico seguido de la preposición «de» o con la terminación «ico».</p>'+
+'<p>Si el elemento químico tiene <b>dos valencias</b>, se utiliza la terminación <b>«oso»</b> para la <b>menor</b> valencia y la terminación <b>«ico»</b> para la <b>mayor</b>.</p></div>'+
+'<div class="box green"><p class="bx-t" style="color:#2E7D32">b) Nomenclatura Stock</p><p>Se escribe el nombre genérico del compuesto, seguido del nombre del elemento con su número de oxidación en <b>números romanos y entre paréntesis</b>. El número romano se escribe solo cuando el elemento tiene más de un número de oxidación.</p></div>'+
+'<div class="box orange"><p class="bx-t">c) Nomenclatura IUPAC o sistemática</p><p>Se utilizan <b>prefijos griegos</b> para indicar el número de átomos que hay en la fórmula del compuesto:</p><p><b>mono</b>: 1 · <b>di</b>: 2 · <b>tri</b>: 3 · <b>tetra</b>: 4 · <b>penta</b>: 5 · <b>hexa</b>: 6 · <b>hepta</b>: 7 · <b>octa</b>: 8</p></div>'+
+'<div class="exc"><p class="ex-t">Ejemplos (para comparar)</p><table class="rt"><thead><tr><th>Fórmula</th><th>Tradicional</th><th>Stock</th><th>IUPAC</th></tr></thead><tbody>'+
+'<tr><td data-l="Fórmula" class="first">Li<sub>2</sub>O</td><td data-l="Tradicional">óxido de litio (o lítico)</td><td data-l="Stock">óxido de litio</td><td data-l="IUPAC">monóxido de dilitio</td></tr>'+
+'<tr><td data-l="Fórmula" class="first">FeO</td><td data-l="Tradicional">óxido ferroso</td><td data-l="Stock">óxido de hierro (II)</td><td data-l="IUPAC">monóxido de hierro</td></tr>'+
+'<tr><td data-l="Fórmula" class="first">Fe<sub>2</sub>O<sub>3</sub></td><td data-l="Tradicional">óxido férrico</td><td data-l="Stock">óxido de hierro (III)</td><td data-l="IUPAC">trióxido de dihierro</td></tr></tbody></table></div>'+'<div class="box blue"><p class="bx-t" style="color:#2E75B6">🔑 Ideas clave antes de nombrar</p><ul><li><b>Valencia o número de oxidación:</b> indica con cuántos electrones se combina un átomo. En los óxidos, el oxígeno trabaja con <b>−2</b>.</li><li>En un compuesto neutro, <b>la suma de las cargas es cero</b>.</li><li><b>Óxido básico:</b> metal + oxígeno. Ejemplo: Li₂O, FeO, Fe₂O₃.</li></ul></div><div class="box green"><p class="bx-t" style="color:#2E7D32">📋 Pasos para nombrar un óxido básico</p><ol><li>Escribo la palabra <b>óxido</b>.</li><li>Identifico el metal y su valencia en el compuesto (con el oxígeno −2).</li><li>Si el metal tiene una sola valencia: <b>óxido de</b> + metal.</li><li>Si tiene dos: uso <b>oso</b> (menor) o <b>ico</b> (mayor), o el número romano en Stock.</li></ol><p><b>Ejemplo:</b> Fe₂O₃ → 2 átomos de Fe con carga total +6 (3 oxígenos × −2 = −6), entonces cada Fe es +3. Como +3 es la mayor valencia del hierro (+2 y +3): <b>óxido férrico</b>; en Stock, <b>óxido de hierro (III)</b>.</p></div><table class="rt"><thead><tr><th>Fórmula</th><th>Tradicional</th><th>Stock</th><th>IUPAC</th></tr></thead><tbody><tr><td data-l="Fórmula" class="first">Na<sub>2</sub>O</td><td data-l="Tradicional">óxido de sodio</td><td data-l="Stock">óxido de sodio</td><td data-l="IUPAC">monóxido de disodio</td></tr><tr><td data-l="Fórmula" class="first">CaO</td><td data-l="Tradicional">óxido de calcio</td><td data-l="Stock">óxido de calcio</td><td data-l="IUPAC">monóxido de calcio</td></tr><tr><td data-l="Fórmula" class="first">Cu<sub>2</sub>O</td><td data-l="Tradicional">óxido cuproso</td><td data-l="Stock">óxido de cobre (I)</td><td data-l="IUPAC">monóxido de dicobre</td></tr><tr><td data-l="Fórmula" class="first">CuO</td><td data-l="Tradicional">óxido cúprico</td><td data-l="Stock">óxido de cobre (II)</td><td data-l="IUPAC">monóxido de cobre</td></tr><tr><td data-l="Fórmula" class="first">Al<sub>2</sub>O<sub>3</sub></td><td data-l="Tradicional">óxido de aluminio</td><td data-l="Stock">óxido de aluminio</td><td data-l="IUPAC">trióxido de dialuminio</td></tr></tbody></table>',
+ n2:'Antes de nombrar, tres ideas clave. Primera: la valencia o número de oxidación dice con cuántos electrones se combina un átomo, y en los óxidos el oxígeno trabaja con menos dos. Segunda: en un compuesto la suma de las cargas es cero. Tercera: un óxido básico es un metal unido al oxígeno. Para nombrarlo, sigue los pasos: escribe óxido, identifica el metal y su valencia, y si tiene una sola valencia escribe óxido de y el metal; si tiene dos, usa oso para la menor e ico para la mayor, o el número romano en Stock. Veamos el ejemplo del hierro tres, oxígeno tres. Tres oxígenos aportan menos seis, así que los dos hierros deben aportar más seis: cada hierro es más tres. Esa es la mayor valencia, así que es óxido férrico, u óxido de hierro tres. Practica con la tabla de más ejemplos con sodio, calcio, cobre y aluminio.',
+ n:'Llegamos a la nomenclatura, que es el sistema para ponerle nombre a los compuestos. Hay tres formas. La primera es la nomenclatura tradicional o clásica, que usa dos nombres: el genérico, que dice a qué grupo pertenece, por ejemplo óxido o ácido, y el específico, que dice qué elementos lo forman, por ejemplo de litio, férrico o cuproso. La regla es sencilla. Si el elemento tiene una sola valencia, se escribe óxido de y el nombre del elemento, o se usa la terminación ico. Si tiene dos valencias, la menor lleva la terminación oso y la mayor lleva la terminación ico. Recuerda así: oso es menor, ico es mayor. La segunda es la nomenclatura Stock. Aquí se escribe el nombre genérico, el elemento y su número de oxidación en números romanos entre paréntesis, pero solo si el elemento tiene más de un número de oxidación. Por ejemplo, óxido de hierro tres. La tercera es la nomenclatura IUPAC, o sistemática. Usa prefijos griegos para contar los átomos: mono es uno, di es dos, tri es tres, tetra es cuatro, penta es cinco, hexa es seis, hepta es siete y octa es ocho. Así, L i dos O es monóxido de dilitio: un oxígeno y dos litios. Compara la tabla de ejemplos: un mismo compuesto puede tener tres nombres válidos, y todos hablan del mismo compuesto.'},
+{id:'act12',t:'Actividad: nomenclatura',b:['g12','g13'],h:'<h2>ACTIVIDAD</h2><p>Practicamos los tres sistemas de nomenclatura.</p>',
+ n:'En esta página hay dos actividades sobre nomenclatura. La primera es de verdadero o falso. Antes de contestar, vuelve a la idea central de cada sistema: la tradicional usa las terminaciones oso e ico; Stock usa números romanos entre paréntesis; e IUPAC usa prefijos griegos. Si una afirmación mezcla un sistema con la herramienta de otro, es falsa. La segunda actividad es de completar. Recuerda que oso corresponde a la menor valencia e ico a la mayor. Y para el último espacio, piensa a qué elemento corresponde el símbolo L i. Escribe tus respuestas y toca Revisar en cada una.'},
+{id:'act14',t:'Actividad final',b:['g14'],final:true,h:'<h2>ACTIVIDAD FINAL</h2><p>Unimos todo lo aprendido: leemos fórmulas y las nombramos.</p>',
+ n:'Llegamos a la última actividad. Aquí tienes tres fórmulas que ya vimos en el libro y debes elegir su nombre. Para razonar, lee cada fórmula con calma. L i dos O tiene litio y oxígeno, así que es un óxido. H dos S O cuatro tiene hidrógeno, azufre y oxígeno, y es el ácido de la familia del azufre. Y A l, O H, tres, tiene el grupo oxhidrilo repetido tres veces, así que es un hidróxido. Tu opción de óxido de aluminio es una trampa: fíjate en si la fórmula tiene el grupo O H. Cuando termines toca Revisar, y después toca el botón verde, Ver mi nota final. Felicitaciones por llegar hasta aquí: aprendiste qué es la química, cómo se clasifica la materia, cómo se escriben los símbolos y las fórmulas y cómo se nombran los compuestos. ¡Sigue así!'}
+];
+
+/* ---------- lógica de corrección (pura, probada con Node) ---------- */
+//LOGIC_START
+function norm(s){
+ s=String(s==null?'':s).toLowerCase();
+ var sub={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+ s=s.replace(/[₀-₉]/g,function(c){return sub[c];});
+ s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ s=s.replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+ s=s.replace(/^(el|la|los|las|un|una|unos|unas)\s+/,'');
+ return s;
+}
+function checkBlock(b,v){
+ // devuelve {empty:bool, det:[bool|null], ok:n, tot:n}
+ var n=b.t==='match'?b.A.length:b.items.length, det=[], ok=0, empty=false, i;
+ for(i=0;i<n;i++){
+  var x=v&&v[i], good=false;
+  if(x===undefined||x===null||x===''){empty=true;det.push(null);continue;}
+  if(b.t==='vf') good=(x==='V')===b.items[i][1];
+  else if(b.t==='mc'||b.t==='choice') good=(+x===b.items[i][1]);
+  else if(b.t==='match') good=(+x===b.a[i]);
+  else if(b.t==='fill'){var nx=norm(x); good=b.items[i][1].some(function(a){return norm(a)===nx;});}
+  if(good) ok++; det.push(good);
+ }
+ return {empty:empty,det:det,ok:ok,tot:n};
+}
+function gradable(b){return b.t!=='open';}
+function totalNota(blocks,state){
+ var ok=0,tot=0,pend=0,k;
+ for(k in blocks){ if(!gradable(blocks[k])) continue;
+  var n=blocks[k].t==='match'?blocks[k].A.length:blocks[k].items.length; tot+=n;
+  var r=state[k]&&state[k].r; if(r) ok+=r.ok; else pend+=n; }
+ return {ok:ok,tot:tot,pend:pend,nota:tot?Math.round(ok*100/tot):0};
+}
+//LOGIC_END
+
+/* ---------- Voz de la profe ---------- */
+var VOZ=(function(){
+ var synth=(typeof window!=='undefined')&&window.speechSynthesis, can=!!synth&&typeof SpeechSynthesisUtterance!=='undefined';
+ var chunks=[],idx=0,state='stop',tok=0,bar=null,voice=null,femenina=false,VK='quimica_voz';
+ var FEM=/helena|sabina|laura|elena|m[oó]nica|paulina|luc[ií]a|marisol|esperanza|sof[ií]a|valentina|camila|dalia|elvira|salome|paloma|ximena|ine[sz]|marina|abril|catalina|female|mujer|fiona|samantha|google espa/i;
+ var MAS=/jorge|diego|pablo|raul|ra[uú]l|enrique|carlos|juan|alvaro|[aá]lvaro|tom[aá]s|andr[eé]s|miguel|ricardo|marcelo|male\b|hombre|alonso|arnau|gonzalo|lorenzo|ernesto/i;
+ function pref(){var p=null;try{p=window.localStorage.getItem(VK);}catch(e){}return p;}
+ function pick(){
+  if(!can) return;
+  var vs=synth.getVoices()||[], es=vs.filter(function(v){return /^es([-_]|$)/i.test(v.lang)||/espa[nñ]ol|spanish/i.test(v.name);});
+  var best=null,bs=-99;
+  es.forEach(function(v){
+   var s=0,nm=v.name||'';
+   if(FEM.test(nm)) s+=10; if(MAS.test(nm)) s-=20;
+   if(/es[-_](MX|US|419|BO|CO|AR|CL|PE)/i.test(v.lang)) s+=3; else if(/es[-_]ES/i.test(v.lang)) s+=2;
+   if(/natural|neural|online/i.test(nm)) s+=6; if(/google/i.test(nm)) s+=1;
+   if(v.localService===false&&navigator.onLine===false) s-=15;
+   if(v.localService===true) s+=1;
+   if(s>bs){bs=s;best=v;}
+  });
+  var p=pref(),chosen=null; if(p){es.forEach(function(v){if(v.name===p) chosen=v;});}
+  voice=chosen||best; femenina=chosen?true:(!!best&&bs>=10);
+  document.querySelectorAll('.vsel').forEach(function(sel){
+   sel.innerHTML='<option value="">Automática (la mejor)</option>'+es.map(function(v){return '<option value="'+v.name.replace(/"/g,'&quot;')+'">'+v.name+' ('+v.lang+')</option>';}).join('');
+   sel.value=p||''; sel.parentNode.style.display=es.length>1?'block':'none';
+  });
+ }
+ if(can){pick(); if(synth.addEventListener) synth.addEventListener('voiceschanged',pick); else synth.onvoiceschanged=pick;}
+ function split(text){
+  var parts=text.replace(/\s+/g,' ').match(/[^.!?:;]+[.!?:;]*/g)||[],out=[],cur='';
+  parts.forEach(function(p){p=p.trim(); if(!p) return; if((cur+' '+p).length>170&&cur){out.push(cur);cur=p;} else cur=cur?cur+' '+p:p;});
+  if(cur) out.push(cur); return out;
+ }
+ function ui(){
+  if(!bar) return;
+  var play=bar.querySelector('[data-v=play]'),pause=bar.querySelector('[data-v=pause]'),vs=bar.querySelector('.vs');
+  bar.classList.toggle('speaking',state==='play');
+  play.textContent=(state==='pause')?'▶️ SEGUIR ESCUCHANDO A LA PROFE':'🔊 ESCUCHAR EXPLICACIÓN DE LA PROFE';
+  pause.disabled=(state!=='play');
+  if(!can) vs.textContent='Este navegador no tiene voz. Abre el libro en Chrome (Android) o Safari (iPhone).';
+  else if(state==='play') vs.textContent='🔊 La profe está explicando…';
+  else if(state==='pause') vs.textContent='⏸️ En pausa';
+  else if(!voice) vs.textContent='No encontré una voz en español en este celular; se usará la voz que tenga.';
+  else if(!femenina) vs.textContent='Se usa la voz en español de tu celular (tono agudo de profe).';
+  else vs.textContent='';
+ }
+ function next(my){
+  if(my!==tok) return;
+  if(idx>=chunks.length){state='stop';idx=0;ui();return;}
+  var u=new SpeechSynthesisUtterance(chunks[idx]);
+  u.lang=voice?voice.lang:'es-MX'; if(voice) u.voice=voice;
+  u.rate=0.9; u.pitch=(femenina?1.0:1.2)+((idx%3)-1)*0.03; u.volume=1;
+  u.onend=function(){ if(my!==tok) return; idx++; next(my); };
+  u.onerror=function(e){ if(my!==tok) return; if(e&&(e.error==='interrupted'||e.error==='canceled')) return; idx++; next(my); };
+  synth.speak(u);
+ }
+ function start(from){ tok++; var my=tok; synth.cancel(); state='play'; idx=from; ui(); setTimeout(function(){ next(my); },80); }
+ return {
+  bind:function(section){bar=section?section.querySelector('.voz'):null; ui();},
+  play:function(i){ if(!can){ui();return;} pick();
+   if(state==='pause'){ start(idx); return; }
+   chunks=split((PAGES[i].n||'')+' '+(PAGES[i].n2||'')); if(!chunks.length) return; start(0); },
+  setVoice:function(name){try{if(name) window.localStorage.setItem(VK,name); else window.localStorage.removeItem(VK);}catch(e){} pick(); ui();},
+  pause:function(){ if(!can||state!=='play') return; tok++; synth.cancel(); state='pause'; ui(); },
+  stop:function(){ tok++; if(can) synth.cancel(); state='stop'; idx=0; ui(); }
+ };
+})();
+
+/* ---------- libro ---------- */
+(function(){
+ if(typeof document==='undefined') return;
+ var KEY='libro_quimica_v1',S={p:0,a:{}},mem=null,N=PAGES.length,LET='abcdefghij';
+ function load(){try{var j=window.localStorage.getItem(KEY); if(j){var o=JSON.parse(j); if(o&&typeof o==='object'){S.p=+o.p||0;S.a=o.a||{};}}}catch(e){if(mem)S=mem;}}
+ function save(){mem=S;try{window.localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+ function st(id){return S.a[id]||(S.a[id]={v:[],r:null});}
+
+ function blockHTML(id){
+  var b=BLOCKS[id],h='<section class="blk" data-b="'+id+'"><h3 class="bh">'+b.emo+' '+b.title+'</h3><p class="inst">'+b.inst+'</p>',i;
+  if(b.t==='match'&&b.list!==false){
+   h+='<div class="colb"><b>Columna B</b>'+b.B.map(function(x,k){return '<div><span class="lt">'+LET[k]+'</span> '+x+'</div>';}).join('')+'</div>';
+  }
+  if(b.t==='vf'){
+   b.items.forEach(function(it,k){h+='<div class="it" data-i="'+k+'"><div class="ql">'+(k+1)+'. '+it[0]+'</div><div class="vf"><button type="button" class="vfb" data-x="V">VERDADERO</button><button type="button" class="vfb" data-x="F">FALSO</button></div><div class="why"></div></div>';});
+  } else if(b.t==='mc'){
+   b.items.forEach(function(it,k){h+='<div class="it" data-i="'+k+'"><div class="ql">'+(k+1)+'. '+it[0]+'</div><div class="mc">'+it[3].map(function(o,j){return '<button type="button" class="mcb" data-x="'+j+'"><span class="lt">'+LET[j].toUpperCase()+'</span> '+o+'</button>';}).join('')+'</div><div class="why"></div></div>';});
+  } else if(b.t==='choice'){
+   b.items.forEach(function(it,k){h+='<div class="it" data-i="'+k+'"><div class="ql">'+(k+1)+'. '+it[0]+'</div><select class="sel"><option value="">— elige —</option>'+b.opts.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+'</select><div class="why"></div></div>';});
+  } else if(b.t==='fill'){
+   b.items.forEach(function(it,k){var p=it[0].split('___');h+='<div class="it" data-i="'+k+'"><div class="ql">'+(k+1)+'. '+p[0]+'<input class="fin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="respuesta">'+(p[1]||'')+'</div><div class="why"></div></div>';});
+  } else if(b.t==='match'){
+   b.A.forEach(function(a,k){
+    var opts=b.list===false?b.B.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}):b.B.map(function(o,j){return '<option value="'+j+'">'+LET[j]+'</option>';});
+    h+='<div class="it" data-i="'+k+'"><div class="ql">'+(k+1)+'. '+a+'</div><select class="sel"><option value="">— elige —</option>'+opts.join('')+'</select><div class="why"></div></div>';});
+  } else if(b.t==='open'){
+   b.items.forEach(function(q,k){h+='<div class="it" data-i="'+k+'"><div class="ql">'+(k+1)+'. '+q+'</div><textarea rows="2" aria-label="escribe tu respuesta"></textarea></div>';});
+   if(b.help) h+='<details class="ayuda"><summary>💡 Ayuda de la profe</summary><p>'+b.help+'</p></details>';
+   return h+'<p class="note">✔️ Tus respuestas se guardan solas.</p></section>';
+  }
+  h+='<div class="bt2"><button type="button" class="rev">✅ REVISAR</button><button type="button" class="clr">🗑️ BORRAR</button></div><div class="res"></div></section>';
+  return h;
+ }
+ function paint(id){
+  var b=BLOCKS[id],el=document.querySelector('.blk[data-b="'+id+'"]'); if(!el) return;
+  var s=st(id);
+  [].forEach.call(el.querySelectorAll('.it'),function(it){
+   var k=+it.getAttribute('data-i'),x=s.v[k];
+   if(b.t==='vf'||b.t==='mc'){[].forEach.call(it.querySelectorAll('.vfb,.mcb'),function(bt){bt.classList.toggle('on',x!==undefined&&x!==null&&bt.getAttribute('data-x')===String(x));});}
+   else if(b.t==='fill'){var inp=it.querySelector('input'); if(inp&&inp.value!==(x||'')) inp.value=x||'';}
+   else if(b.t==='open'){var ta=it.querySelector('textarea'); if(ta&&ta.value!==(x||'')) ta.value=x||'';}
+   else {var sel=it.querySelector('select'); if(sel) sel.value=(x===undefined||x===null)?'':x;}
+   it.classList.remove('ok','bad'); var w=it.querySelector('.why'); if(w) w.innerHTML='';
+  });
+  var res=el.querySelector('.res'); if(!res) return; res.innerHTML='';
+  if(s.r){
+   var r=s.r; [].forEach.call(el.querySelectorAll('.it'),function(it){
+    var k=+it.getAttribute('data-i'),d=r.det[k]; if(d===null||d===undefined) return;
+    it.classList.add(d?'ok':'bad');
+    if(!d){var hint=b.t==='match'?b.h[k]:b.items[k][b.t==='fill'?2:2]; it.querySelector('.why').innerHTML='<div class="hint">💡 '+hint+'</div>';}
+   });
+   if(r.ok===r.tot) res.innerHTML='<div class="msg ok">✅ CORRECTO, MUY BIEN</div><p class="note">'+r.ok+' de '+r.tot+' respuestas correctas.</p>';
+   else res.innerHTML='<div class="msg bad">❌ INCORRECTO, INTÉNTALO DE NUEVO</div><p class="note">'+r.ok+' de '+r.tot+' bien. Mira las pistas, cambia lo que está en rojo y vuelve a tocar REVISAR.</p>';
+  }
+ }
+ function notaHTML(ids,final){
+  var out='<ul>',ok=0,tot=0,pend=0;
+  ids.forEach(function(id){var b=BLOCKS[id]; if(!gradable(b)) return;
+   var n=b.t==='match'?b.A.length:b.items.length,r=st(id).r; tot+=n;
+   if(r){ok+=r.ok; out+='<li><b>'+b.title.replace(/^[^:]*:\s*/,'')+'</b>: <span class="'+(r.ok===r.tot?'c':'x')+'">'+r.ok+' de '+r.tot+'</span></li>';}
+   else{pend+=n; out+='<li><b>'+b.title.replace(/^[^:]*:\s*/,'')+'</b>: <span class="w">sin revisar</span></li>';}
+  });
+  out+='</ul>';
+  var nota=tot?Math.round(ok*100/tot):0, h='<p class="big">'+(final?'NOTA FINAL: ':'MI NOTA: ')+nota+' / 100</p><p>'+ok+' de '+tot+' respuestas correctas.</p>';
+  if(pend) h+='<p class="w">⚠️ Te faltan '+pend+' respuestas por revisar (toca REVISAR en cada actividad).</p>';
+  else if(ok===tot) h+='<p class="c">🏆 ¡Excelente! Todo correcto.</p>';
+  else h+='<p>💪 Vuelve a las actividades en rojo, corrige y toca REVISAR otra vez: tu nota se actualiza sola.</p>';
+  return h+out;
+ }
+ function allIds(){var a=[];PAGES.forEach(function(p){if(p.b) a=a.concat(p.b);});return a;}
+ function buildIndex(){
+  var h='<h2>📚 ÍNDICE</h2><p class="note">Toca un título para ir a esa página.</p><ol class="idx">';
+  function L(id,txt,cls){return '<li class="'+(cls||'')+'"><a href="#" data-go="'+id+'">'+txt+'</a></li>';}
+  h+=L('practica','PRÁCTICA: La química presente en nuestro entorno','l1')+L('act1','Actividad: frutas, elementos y compuestos','l3');
+  h+='<li class="l0">TEORÍA</li>'+
+   L('t1','1. Explorando la química','l1')+L('t1','1.1 Concepto de química','l2')+L('t1','1.2 Etapas históricas de la química','l2')+L('act2','Actividad: etapas','l3')+
+   L('t2','2. La materia','l1')+L('t2','2.1 Concepto de materia y sus propiedades','l2')+L('act3','Actividad: verdadero o falso','l3')+L('act4','Actividad: cambios físicos y químicos','l3')+
+   L('t21','2.2 Clasificación de la materia','l2')+L('act5','Actividad: completar','l3')+L('act6','Actividad: mezclas cotidianas','l3')+
+   L('t22','2.3 Estados de la materia','l2')+L('act7','Actividad: emparejar estados','l3')+L('act8','Actividad: verdadero o falso y escribir','l3')+
+   L('t31','3. Notación y nomenclatura química','l1')+L('t31','3.1 Notación: símbolos químicos','l2')+L('t31b','Fórmula química','l2')+L('act9','Actividad: completar y emparejar símbolos','l3')+L('act11','Actividad: partes de la fórmula','l3')+
+   L('t32','3.2 Nomenclatura de los compuestos','l2')+L('act12','Actividad: verdadero o falso y completar','l3')+L('act14','Actividad final y NOTA FINAL','l3');
+  return h+'</ol>';
+ }
+ var main=document.getElementById('book'),prevB=document.getElementById('prev'),nextB=document.getElementById('next'),pages=[],idMap={};
+ function build(){
+  var html='';
+  PAGES.forEach(function(p,i){
+   idMap[p.id]=i;
+   var body=p.h==='%%INDICE%%'?buildIndex():p.h;
+   var bl='';
+   (p.b||[]).forEach(function(id){bl+=blockHTML(id);});
+   var op='';
+   (p.o||[]).forEach(function(arr,k){op+='<section class="blk" data-b="po'+i+'"><h3 class="bh">✍️ Respondemos con nuestras palabras</h3><p class="inst">Escribe tus respuestas. Se guardan solas.</p>'+arr.map(function(q,j){return '<div class="it" data-i="'+j+'"><div class="ql">'+(j+1)+'. '+q+'</div><textarea rows="2" aria-label="escribe tu respuesta"></textarea></div>';}).join('')+'</section>';});
+   var nota='';
+   if(p.b&&p.b.some(function(id){return gradable(BLOCKS[id]);})){
+    nota='<div class="nota"><button type="button" class="notab'+(p.final?' big':'')+'" data-n="'+i+'">⭐ '+(p.final?'VER MI NOTA FINAL':'VER MI NOTA')+'</button><div class="notap" id="np'+i+'"></div></div>';
+   }
+   if(p.final) nota+='<button type="button" class="reset" id="reset">🔄 Borrar todo y empezar de nuevo</button>';
+   html+='<article class="page" id="pg'+i+'" data-i="'+i+'"><div class="voz"><button type="button" class="vplay" data-v="play">🔊 ESCUCHAR EXPLICACIÓN DE LA PROFE</button><div class="vrow"><button type="button" data-v="pause">⏸️ PAUSAR</button><button type="button" data-v="stop">⏹️ DETENER</button></div><div class="vsw" style="display:none">Voz: <select class="vsel"></select></div><div class="vs"></div></div>'+body+bl+op+nota+'</article>';
+  });
+  main.innerHTML=html; pages=[].slice.call(main.querySelectorAll('.page'));
+  // open questions state ids po{i}
+  PAGES.forEach(function(p,i){ if(p.o) S.a['po'+i]=S.a['po'+i]||{v:[],r:null}; });
+ }
+ function go(i,noscroll){
+  i=Math.max(0,Math.min(N-1,i));
+  pages.forEach(function(p,k){p.classList.toggle('active',k===i);});
+  S.p=i; save(); VOZ.stop(); VOZ.bind(pages[i]);
+  prevB.disabled=(i===0); nextB.disabled=(i===N-1);
+  document.getElementById('pg').textContent='Página '+(i+1)+' de '+N;
+  document.getElementById('bar').style.width=((i+1)*100/N)+'%';
+  document.getElementById('ttl').textContent=PAGES[i].t;
+  if(!noscroll) main.scrollTop=0;
+ }
+ function paintAll(){allIds().forEach(paint); PAGES.forEach(function(p,i){if(p.o) paint2('po'+i);});}
+ function paint2(id){
+  var el=document.querySelector('.blk[data-b="'+id+'"]'); if(!el) return; var s=st(id);
+  [].forEach.call(el.querySelectorAll('.it'),function(it){var ta=it.querySelector('textarea'),x=s.v[+it.getAttribute('data-i')]; if(ta) ta.value=x||'';});
+ }
+ function grow(t){t.style.height='auto';t.style.height=Math.max(68,t.scrollHeight+2)+'px';}
+ function init(){
+  load(); build(); paintAll(); go(S.p,true);
+  [].forEach.call(document.querySelectorAll('textarea'),grow);
+  prevB.onclick=function(){go(S.p-1);}; nextB.onclick=function(){go(S.p+1);};
+  document.addEventListener('click',function(ev){
+   var t=ev.target.closest?ev.target.closest('button,a'):null; if(!t) return;
+   var v=t.getAttribute('data-v');
+   if(v){ if(v==='play') VOZ.play(S.p); else if(v==='pause') VOZ.pause(); else if(v==='stop') VOZ.stop(); return; }
+   if(t.getAttribute('data-go')){ev.preventDefault(); go(idMap[t.getAttribute('data-go')]); return;}
+   var blk=t.closest('.blk'),id=blk&&blk.getAttribute('data-b');
+   if(t.classList.contains('vfb')||t.classList.contains('mcb')){var k=+t.closest('.it').getAttribute('data-i'); var s=st(id); s.v[k]=t.getAttribute('data-x'); s.r=null; save(); paint(id); return;}
+   if(t.classList.contains('rev')){
+    var b=BLOCKS[id],s2=st(id),r=checkBlock(b,s2.v);
+    if(r.empty){ var res=blk.querySelector('.res'); res.innerHTML='<div class="msg warn">✍️ Primero responde todas las preguntas y luego toca REVISAR.</div>'; return; }
+    s2.r={ok:r.ok,tot:r.tot,det:r.det}; save(); paint(id); blk.querySelector('.res').scrollIntoView({block:'nearest'}); return;}
+   if(t.classList.contains('clr')){S.a[id]={v:[],r:null}; save(); paint(id); return;}
+   if(t.classList.contains('notab')){var i=+t.getAttribute('data-n'),p=PAGES[i],box=document.getElementById('np'+i);
+    var ids=p.final?allIds():p.b; box.innerHTML=notaHTML(ids,!!p.final); box.classList.toggle('show'); if(box.classList.contains('show')) box.scrollIntoView({block:'nearest'}); return;}
+   if(t.id==='reset'){ if(confirm('¿Seguro? Se borrarán todas tus respuestas.')){S={p:0,a:{}}; save(); PAGES.forEach(function(p,i){if(p.o) S.a['po'+i]={v:[],r:null};}); paintAll(); [].forEach.call(document.querySelectorAll('.notap'),function(n){n.classList.remove('show');}); [].forEach.call(document.querySelectorAll('textarea'),grow); go(0);} }
+  });
+  document.addEventListener('change',function(ev){
+   var t=ev.target; if(t.classList&&t.classList.contains('vsel')){VOZ.setVoice(t.value);return;}
+   if(t.classList&&t.classList.contains('sel')){var blk=t.closest('.blk'),id=blk.getAttribute('data-b'),k=+t.closest('.it').getAttribute('data-i'),s=st(id); s.v[k]=t.value; s.r=null; save(); paint(id);}
+  });
+  document.addEventListener('input',function(ev){
+   var t=ev.target,blk=t.closest&&t.closest('.blk'); if(!blk) return; var id=blk.getAttribute('data-b'),k=+t.closest('.it').getAttribute('data-i'),s=st(id);
+   if(t.tagName==='TEXTAREA'){grow(t); s.v[k]=t.value; save();}
+   else if(t.classList.contains('fin')){s.v[k]=t.value; s.r=null; save(); var it=t.closest('.it'); it.classList.remove('ok','bad'); it.querySelector('.why').innerHTML=''; blk.querySelector('.res').innerHTML='';}
+  });
+  document.addEventListener('focusin',function(ev){var t=ev.target; if(t.tagName==='INPUT'||t.tagName==='TEXTAREA') document.body.classList.add('typing');});
+  document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement; if(!a||(a.tagName!=='INPUT'&&a.tagName!=='TEXTAREA')) document.body.classList.remove('typing');},120);});
+  document.addEventListener('visibilitychange',function(){if(document.hidden) VOZ.stop();});
+  window.addEventListener('pagehide',function(){VOZ.stop();});
+  document.addEventListener('keydown',function(ev){if(document.body.classList.contains('typing')) return; if(ev.key==='ArrowRight') go(S.p+1); else if(ev.key==='ArrowLeft') go(S.p-1);});
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+</script></body></html>
